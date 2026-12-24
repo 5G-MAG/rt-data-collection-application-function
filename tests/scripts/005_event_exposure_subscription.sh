@@ -75,6 +75,28 @@ create_event_exposure_subscription() {
   fi
 }
 
+create_event_exposure_subscription_expect_any_response() {
+  json_doc="$1"
+  inc total_count
+  http_post_json "$dcaf_eventConsumerApplicationFunctionEventExposure_address" "/naf-eventexposure/v1/subscriptions" "$json_doc"
+
+  # curl reports 000 if the AF did not respond, for example because it crashed
+  if [ "$resp_statuscode" != "000" ]; then
+    inc ok_count
+  else
+    inc fail_count
+    log_error "No response from the AF"
+  fi
+}
+
+create_periodic_event_exposure_subscription_without_rep_period() {
+  create_event_exposure_subscription_expect_any_response '{"eventsSubs":[{"event": "UE_COMM", "eventFilter": {"anyUeInd": true}}], "eventsRepInfo": {"immRep": true, "notifMethod": "PERIODIC"}, "notifUri": "'"$af_event_exposure_notif_url"'", "notifId": "events-notifications-id", "suppFeat": "04"}'
+}
+
+create_periodic_event_exposure_subscription_with_zero_rep_period() {
+  create_event_exposure_subscription_expect_any_response '{"eventsSubs":[{"event": "UE_COMM", "eventFilter": {"anyUeInd": true}}], "eventsRepInfo": {"immRep": true, "notifMethod": "PERIODIC", "repPeriod": 0}, "notifUri": "'"$af_event_exposure_notif_url"'", "notifId": "events-notifications-id", "suppFeat": "04"}'
+}
+
 delete_event_exposure_subscription() {
   inc total_count
   if [ -n "$af_event_exposure_subsc_id" ]; then
@@ -93,6 +115,8 @@ delete_event_exposure_subscription() {
 }
 
 start_notification_server
+create_periodic_event_exposure_subscription_without_rep_period
+create_periodic_event_exposure_subscription_with_zero_rep_period
 create_event_exposure_subscription
 delete_event_exposure_subscription
 create_event_exposure_subscription
