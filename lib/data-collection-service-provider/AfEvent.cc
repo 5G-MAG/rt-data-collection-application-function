@@ -222,6 +222,12 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_e dat
         return DCM_AF_EVENT_VAL_GNSS_ASSISTANCE_DATA;
     case AfEvent::Enum::VAL_DATA_VOLUME_TRANSFER_TIME:
         return DCM_AF_EVENT_VAL_DATA_VOLUME_TRANSFER_TIME;
+    case AfEvent::Enum::VAL_APP_ACTIVE_TIME:
+        return DCM_AF_EVENT_VAL_APP_ACTIVE_TIME;
+    case AfEvent::Enum::VAL_SIGNALLING_INFO:
+        return DCM_AF_EVENT_VAL_SIGNALLING_INFO;
+    case AfEvent::Enum::VAL_UE_ALTITUDE:
+        return DCM_AF_EVENT_VAL_UE_ALTITUDE;
     default:
         break;
     }
@@ -289,6 +295,15 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_af_event_
         return true;
     case DCM_AF_EVENT_VAL_DATA_VOLUME_TRANSFER_TIME:
         *obj = AfEvent::Enum::VAL_DATA_VOLUME_TRANSFER_TIME;
+        return true;
+    case DCM_AF_EVENT_VAL_APP_ACTIVE_TIME:
+        *obj = AfEvent::Enum::VAL_APP_ACTIVE_TIME;
+        return true;
+    case DCM_AF_EVENT_VAL_SIGNALLING_INFO:
+        *obj = AfEvent::Enum::VAL_SIGNALLING_INFO;
+        return true;
+    case DCM_AF_EVENT_VAL_UE_ALTITUDE:
+        *obj = AfEvent::Enum::VAL_UE_ALTITUDE;
         return true;
     default:
         break;

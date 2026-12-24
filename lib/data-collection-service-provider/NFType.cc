@@ -320,6 +320,12 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_nf_type_e data
         return DCM_NF_TYPE_VAL_SLPKMF;
     case NFType::Enum::VAL_RH:
         return DCM_NF_TYPE_VAL_RH;
+    case NFType::Enum::VAL_EIF:
+        return DCM_NF_TYPE_VAL_EIF;
+    case NFType::Enum::VAL_AIOTF:
+        return DCM_NF_TYPE_VAL_AIOTF;
+    case NFType::Enum::VAL_ADM:
+        return DCM_NF_TYPE_VAL_ADM;
     default:
         break;
     }
@@ -534,6 +540,15 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_nf_type_s
         return true;
     case DCM_NF_TYPE_VAL_RH:
         *obj = NFType::Enum::VAL_RH;
+        return true;
+    case DCM_NF_TYPE_VAL_EIF:
+        *obj = NFType::Enum::VAL_EIF;
+        return true;
+    case DCM_NF_TYPE_VAL_AIOTF:
+        *obj = NFType::Enum::VAL_AIOTF;
+        return true;
+    case DCM_NF_TYPE_VAL_ADM:
+        *obj = NFType::Enum::VAL_ADM;
         return true;
     default:
         break;

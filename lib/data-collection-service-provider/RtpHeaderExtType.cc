@@ -194,6 +194,10 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_rtp_header_ext
         return DCM_RTP_HEADER_EXT_TYPE_NO_VAL;
     case RtpHeaderExtType::Enum::VAL_PDU_SET_MARKING:
         return DCM_RTP_HEADER_EXT_TYPE_VAL_PDU_SET_MARKING;
+    case RtpHeaderExtType::Enum::VAL_DYN_CHANGING_TRAFFIC_CHAR:
+        return DCM_RTP_HEADER_EXT_TYPE_VAL_DYN_CHANGING_TRAFFIC_CHAR;
+    case RtpHeaderExtType::Enum::VAL_EXPEDITED_TRANSFER_IND:
+        return DCM_RTP_HEADER_EXT_TYPE_VAL_EXPEDITED_TRANSFER_IND;
     default:
         break;
     }
@@ -219,6 +223,12 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_rtp_heade
         return true;
     case DCM_RTP_HEADER_EXT_TYPE_VAL_PDU_SET_MARKING:
         *obj = RtpHeaderExtType::Enum::VAL_PDU_SET_MARKING;
+        return true;
+    case DCM_RTP_HEADER_EXT_TYPE_VAL_DYN_CHANGING_TRAFFIC_CHAR:
+        *obj = RtpHeaderExtType::Enum::VAL_DYN_CHANGING_TRAFFIC_CHAR;
+        return true;
+    case DCM_RTP_HEADER_EXT_TYPE_VAL_EXPEDITED_TRANSFER_IND:
+        *obj = RtpHeaderExtType::Enum::VAL_EXPEDITED_TRANSFER_IND;
         return true;
     default:
         break;

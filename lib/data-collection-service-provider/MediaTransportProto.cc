@@ -196,6 +196,8 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_media_transpor
         return DCM_MEDIA_TRANSPORT_PROTO_VAL_RTP;
     case MediaTransportProto::Enum::VAL_SRTP:
         return DCM_MEDIA_TRANSPORT_PROTO_VAL_SRTP;
+    case MediaTransportProto::Enum::VAL_MOQT:
+        return DCM_MEDIA_TRANSPORT_PROTO_VAL_MOQT;
     default:
         break;
     }
@@ -224,6 +226,9 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_media_tra
         return true;
     case DCM_MEDIA_TRANSPORT_PROTO_VAL_SRTP:
         *obj = MediaTransportProto::Enum::VAL_SRTP;
+        return true;
+    case DCM_MEDIA_TRANSPORT_PROTO_VAL_MOQT:
+        *obj = MediaTransportProto::Enum::VAL_MOQT;
         return true;
     default:
         break;

@@ -60,6 +60,7 @@ typedef enum {
     DCM_POSITIONING_METHOD_VAL_SL_TOA, /**< SL_TOA */
     DCM_POSITIONING_METHOD_VAL_SL_AO_A, /**< SL_AoA */
     DCM_POSITIONING_METHOD_VAL_SL_RT, /**< SL_RT */
+    DCM_POSITIONING_METHOD_VAL_AIML, /**< AIML */
     DCM_POSITIONING_METHOD_OTHER  /**< Custom value (future expansion) */
 } data_collection_model_positioning_method_e;
 

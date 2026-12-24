@@ -19,6 +19,7 @@
 
 #include "RtpPayloadInfo.h"
 #include "MediaTransportProto.h"
+#include "MriTransferInfo.h"
 #include "RtpHeaderExtInfo.h"
 
 /** \addtogroup dcsp_model
@@ -224,6 +225,84 @@ DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *d
  */
 DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_set_rtp_header_ext_info_move(data_collection_model_protocol_description_t *protocol_description, data_collection_model_rtp_header_ext_info_t* p_rtp_header_ext_info);
 
+/** Check if the addRtpHeaderExtInfo field of a ProtocolDescription object is set
+ * \public \memberof data_collection_model_protocol_description_t
+ *
+ * @param protocol_description The ProtocolDescription object to examine.
+ *
+ * @return `true` if the optional addRtpHeaderExtInfo field is set.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_protocol_description_has_add_rtp_header_ext_info(const data_collection_model_protocol_description_t *protocol_description);
+
+
+/** Get the value of the addRtpHeaderExtInfo field of a ProtocolDescription object
+ * \public \memberof data_collection_model_protocol_description_t
+ *
+ * @param protocol_description The ProtocolDescription object to examine.
+ *
+ * @return the value current set for the addRtpHeaderExtInfo field.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_protocol_description_get_add_rtp_header_ext_info(const data_collection_model_protocol_description_t *protocol_description);
+
+/** Set the value of the addRtpHeaderExtInfo field in a ProtocolDescription object
+ * \public \memberof data_collection_model_protocol_description_t
+ *
+ * @param protocol_description The ProtocolDescription object to set the field in.
+ * @param p_add_rtp_header_ext_info The value to copy into the ProtocolDescription object.
+ *
+ * @return @a protocol_description.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_set_add_rtp_header_ext_info(data_collection_model_protocol_description_t *protocol_description, const ogs_list_t* p_add_rtp_header_ext_info);
+
+/** Move a value to the addRtpHeaderExtInfo field in a ProtocolDescription object
+ * \public \memberof data_collection_model_protocol_description_t
+ *
+ * @param protocol_description The ProtocolDescription object to set the field in.
+ * @param p_add_rtp_header_ext_info The value to move into the ProtocolDescription object.
+ *
+ * @return @a protocol_description.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_set_add_rtp_header_ext_info_move(data_collection_model_protocol_description_t *protocol_description, ogs_list_t* p_add_rtp_header_ext_info);
+
+/** Add a new item to the addRtpHeaderExtInfo array in a ProtocolDescription object
+ * \public \memberof data_collection_model_protocol_description_t
+ *
+ * @param protocol_description The ProtocolDescription object to add the array item to.
+ * @param add_rtp_header_ext_info The value to add.
+ *
+ * @return @a protocol_description.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_add_add_rtp_header_ext_info(data_collection_model_protocol_description_t *protocol_description, data_collection_model_rtp_header_ext_info_t* add_rtp_header_ext_info);
+
+/** Remove an item from the addRtpHeaderExtInfo array in a ProtocolDescription object
+ * \public \memberof data_collection_model_protocol_description_t
+ *
+ * @param protocol_description The ProtocolDescription object to remove the array value from.
+ * @param add_rtp_header_ext_info The value to remove.
+ *
+ * @return @a protocol_description.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_remove_add_rtp_header_ext_info(data_collection_model_protocol_description_t *protocol_description, const data_collection_model_rtp_header_ext_info_t* add_rtp_header_ext_info);
+
+/** Get an item from the addRtpHeaderExtInfo array in a ProtocolDescription object
+ * \public \memberof data_collection_model_protocol_description_t
+ *
+ * @param protocol_description The ProtocolDescription object to examine.
+ * @param idx The index of the value to retrieve.
+ *
+ * @return The value found at the @a idx entry.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_rtp_header_ext_info_t* data_collection_model_protocol_description_get_entry_add_rtp_header_ext_info(const data_collection_model_protocol_description_t *protocol_description, size_t idx);
+
+/** Remove all entries from the addRtpHeaderExtInfo array in a ProtocolDescription object
+ * \public \memberof data_collection_model_protocol_description_t
+ *
+ * @param protocol_description The ProtocolDescription object to empty addRtpHeaderExtInfo for.
+ *
+ * @return @a protocol_description
+ */ 
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_clear_add_rtp_header_ext_info(data_collection_model_protocol_description_t *protocol_description);
+
 /** Check if the rtpPayloadInfoList field of a ProtocolDescription object is set
  * \public \memberof data_collection_model_protocol_description_t
  *
@@ -301,6 +380,45 @@ DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_rtp_payload_info_t*
  * @return @a protocol_description
  */ 
 DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_clear_rtp_payload_info_list(data_collection_model_protocol_description_t *protocol_description);
+
+/** Check if the mriTransferInfo field of a ProtocolDescription object is set
+ * \public \memberof data_collection_model_protocol_description_t
+ *
+ * @param protocol_description The ProtocolDescription object to examine.
+ *
+ * @return `true` if the optional mriTransferInfo field is set.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_protocol_description_has_mri_transfer_info(const data_collection_model_protocol_description_t *protocol_description);
+
+
+/** Get the value of the mriTransferInfo field of a ProtocolDescription object
+ * \public \memberof data_collection_model_protocol_description_t
+ *
+ * @param protocol_description The ProtocolDescription object to examine.
+ *
+ * @return the value current set for the mriTransferInfo field.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_mri_transfer_info_t* data_collection_model_protocol_description_get_mri_transfer_info(const data_collection_model_protocol_description_t *protocol_description);
+
+/** Set the value of the mriTransferInfo field in a ProtocolDescription object
+ * \public \memberof data_collection_model_protocol_description_t
+ *
+ * @param protocol_description The ProtocolDescription object to set the field in.
+ * @param p_mri_transfer_info The value to copy into the ProtocolDescription object.
+ *
+ * @return @a protocol_description.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_set_mri_transfer_info(data_collection_model_protocol_description_t *protocol_description, const data_collection_model_mri_transfer_info_t* p_mri_transfer_info);
+
+/** Move a value to the mriTransferInfo field in a ProtocolDescription object
+ * \public \memberof data_collection_model_protocol_description_t
+ *
+ * @param protocol_description The ProtocolDescription object to set the field in.
+ * @param p_mri_transfer_info The value to move into the ProtocolDescription object.
+ *
+ * @return @a protocol_description.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_set_mri_transfer_info_move(data_collection_model_protocol_description_t *protocol_description, data_collection_model_mri_transfer_info_t* p_mri_transfer_info);
 
 /** lnode helper for generating ogs_list_t nodes's of type ProtocolDescription
  * \public \memberof data_collection_model_protocol_description_t

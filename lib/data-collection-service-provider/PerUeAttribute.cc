@@ -307,68 +307,68 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_per_ue_attribu
     return obj_per_ue_attribute;
 }
 
-extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_per_ue_attribute_has_avg_speed(const data_collection_model_per_ue_attribute_t *obj_per_ue_attribute)
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_per_ue_attribute_has_average_speed(const data_collection_model_per_ue_attribute_t *obj_per_ue_attribute)
 {
     if (!obj_per_ue_attribute) return false;
 
     const std::shared_ptr<PerUeAttribute > &obj = *reinterpret_cast<const std::shared_ptr<PerUeAttribute >*>(obj_per_ue_attribute);
     if (!obj) return false;
 
-    return obj->getAvgSpeed().has_value();
+    return obj->getAverageSpeed().has_value();
 }
 
 
-extern "C" DATA_COLLECTION_SVC_PRODUCER_API const char* data_collection_model_per_ue_attribute_get_avg_speed(const data_collection_model_per_ue_attribute_t *obj_per_ue_attribute)
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_velocity_estimate_t* data_collection_model_per_ue_attribute_get_average_speed(const data_collection_model_per_ue_attribute_t *obj_per_ue_attribute)
 {
     if (!obj_per_ue_attribute) {
-        const char *result = NULL;
+        const data_collection_model_velocity_estimate_t *result = NULL;
         return result;
     }
 
     const std::shared_ptr<PerUeAttribute > &obj = *reinterpret_cast<const std::shared_ptr<PerUeAttribute >*>(obj_per_ue_attribute);
     if (!obj) {
-        const char *result = NULL;
+        const data_collection_model_velocity_estimate_t *result = NULL;
         return result;
     }
 
-    typedef typename PerUeAttribute::AvgSpeedType ResultFromType;
-    const ResultFromType &result_from = obj->getAvgSpeed();
-    const char *result = result_from.has_value()?result_from.value().c_str():nullptr;
+    typedef typename PerUeAttribute::AverageSpeedType ResultFromType;
+    const ResultFromType &result_from = obj->getAverageSpeed();
+    const data_collection_model_velocity_estimate_t *result = reinterpret_cast<const data_collection_model_velocity_estimate_t*>(result_from.has_value()?&result_from.value():nullptr);
     return result;
 }
 
-extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_per_ue_attribute_t *data_collection_model_per_ue_attribute_set_avg_speed(data_collection_model_per_ue_attribute_t *obj_per_ue_attribute, const char* p_avg_speed)
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_per_ue_attribute_t *data_collection_model_per_ue_attribute_set_average_speed(data_collection_model_per_ue_attribute_t *obj_per_ue_attribute, const data_collection_model_velocity_estimate_t* p_average_speed)
 {
     if (!obj_per_ue_attribute) return NULL;
 
     std::shared_ptr<PerUeAttribute > &obj = *reinterpret_cast<std::shared_ptr<PerUeAttribute >*>(obj_per_ue_attribute);
     if (!obj) return NULL;
 
-    const auto &value_from = p_avg_speed;
-    typedef typename PerUeAttribute::AvgSpeedType ValueType;
+    const auto &value_from = p_average_speed;
+    typedef typename PerUeAttribute::AverageSpeedType ValueType;
 
-    ValueType value(value_from);
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
 
-    if (!obj->setAvgSpeed(value)) return NULL;
+    if (!obj->setAverageSpeed(value)) return NULL;
 
     return obj_per_ue_attribute;
 }
 
-extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_per_ue_attribute_t *data_collection_model_per_ue_attribute_set_avg_speed_move(data_collection_model_per_ue_attribute_t *obj_per_ue_attribute, char* p_avg_speed)
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_per_ue_attribute_t *data_collection_model_per_ue_attribute_set_average_speed_move(data_collection_model_per_ue_attribute_t *obj_per_ue_attribute, data_collection_model_velocity_estimate_t* p_average_speed)
 {
     if (!obj_per_ue_attribute) return NULL;
 
     std::shared_ptr<PerUeAttribute > &obj = *reinterpret_cast<std::shared_ptr<PerUeAttribute >*>(obj_per_ue_attribute);
     if (!obj) return NULL;
 
-    const auto &value_from = p_avg_speed;
-    typedef typename PerUeAttribute::AvgSpeedType ValueType;
+    const auto &value_from = p_average_speed;
+    typedef typename PerUeAttribute::AverageSpeedType ValueType;
 
-    ValueType value(value_from);
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
 
-    if (!obj->setAvgSpeed(std::move(value))) return NULL;
-    ogs_free
-(p_avg_speed);
+    if (!obj->setAverageSpeed(std::move(value))) return NULL;
+    data_collection_model_velocity_estimate_free
+(p_average_speed);
 
     return obj_per_ue_attribute;
 }

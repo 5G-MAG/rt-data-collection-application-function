@@ -42,6 +42,8 @@ data_collection_model_rtp_header_ext_type_t;
 typedef enum {
     DCM_RTP_HEADER_EXT_TYPE_NO_VAL, /**< No value */
     DCM_RTP_HEADER_EXT_TYPE_VAL_PDU_SET_MARKING, /**< PDU_SET_MARKING */
+    DCM_RTP_HEADER_EXT_TYPE_VAL_DYN_CHANGING_TRAFFIC_CHAR, /**< DYN_CHANGING_TRAFFIC_CHAR */
+    DCM_RTP_HEADER_EXT_TYPE_VAL_EXPEDITED_TRANSFER_IND, /**< EXPEDITED_TRANSFER_IND */
     DCM_RTP_HEADER_EXT_TYPE_OTHER  /**< Custom value (future expansion) */
 } data_collection_model_rtp_header_ext_type_e;
 

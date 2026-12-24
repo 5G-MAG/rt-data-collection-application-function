@@ -17,27 +17,30 @@
 #error "This file can only be included from data-collection.h"
 #endif
 
-#include "CollectiveBehaviourInfo.h"
-#include "ServiceExperienceInfoPerApp.h"
-#include "MsConsumptionCollection.h"
-#include "QoEMetricsCollection.h"
-#include "AfEvent.h"
-#include "ConsumptionReportingUnitsCollection.h"
 #include "PerformanceDataCollection.h"
 #include "NetworkAssistanceInvocationsCollection.h"
 #include "UeCommunicationCollection.h"
 #include "DynamicPolicyInvocationsCollection.h"
 #include "DispersionCollection.h"
 #include "ExceptionInfo.h"
-#include "MsQoeMetricsCollection.h"
-#include "UserDataCongestionCollection.h"
 #include "UeMobilityCollection.h"
 #include "GNSSAssistDataInfo.h"
-#include "MediaStreamingAccessesCollection.h"
 #include "MsDynPolicyInvocationCollection.h"
-#include "MsNetAssInvocationCollection.h"
 #include "DatVolTransTimeCollection.h"
+#include "AppActiveTimeInfo.h"
 #include "MSAccessActivityCollection.h"
+#include "CollectiveBehaviourInfo.h"
+#include "ServiceExperienceInfoPerApp.h"
+#include "MsConsumptionCollection.h"
+#include "QoEMetricsCollection.h"
+#include "AfEvent.h"
+#include "ConsumptionReportingUnitsCollection.h"
+#include "UeAltitudeInfo.h"
+#include "MsQoeMetricsCollection.h"
+#include "UserDataCongestionCollection.h"
+#include "MediaStreamingAccessesCollection.h"
+#include "MsNetAssInvocationCollection.h"
+#include "NfSignallingInfo.h"
 
 /** \addtogroup dcsp_model
  * @{
@@ -1744,6 +1747,240 @@ DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_dat_vol_trans_time_
  * @return @a af_event_notification
  */ 
 DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_clear_dat_vol_trans_time_infos(data_collection_model_af_event_notification_t *af_event_notification);
+
+/** Check if the appActiveTimeInfos field of a AfEventNotification object is set
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to examine.
+ *
+ * @return `true` if the optional appActiveTimeInfos field is set.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_af_event_notification_has_app_active_time_infos(const data_collection_model_af_event_notification_t *af_event_notification);
+
+
+/** Get the value of the appActiveTimeInfos field of a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to examine.
+ *
+ * @return the value current set for the appActiveTimeInfos field.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_af_event_notification_get_app_active_time_infos(const data_collection_model_af_event_notification_t *af_event_notification);
+
+/** Set the value of the appActiveTimeInfos field in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to set the field in.
+ * @param p_app_active_time_infos The value to copy into the AfEventNotification object.
+ *
+ * @return @a af_event_notification.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_set_app_active_time_infos(data_collection_model_af_event_notification_t *af_event_notification, const ogs_list_t* p_app_active_time_infos);
+
+/** Move a value to the appActiveTimeInfos field in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to set the field in.
+ * @param p_app_active_time_infos The value to move into the AfEventNotification object.
+ *
+ * @return @a af_event_notification.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_set_app_active_time_infos_move(data_collection_model_af_event_notification_t *af_event_notification, ogs_list_t* p_app_active_time_infos);
+
+/** Add a new item to the appActiveTimeInfos array in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to add the array item to.
+ * @param app_active_time_infos The value to add.
+ *
+ * @return @a af_event_notification.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_add_app_active_time_infos(data_collection_model_af_event_notification_t *af_event_notification, data_collection_model_app_active_time_info_t* app_active_time_infos);
+
+/** Remove an item from the appActiveTimeInfos array in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to remove the array value from.
+ * @param app_active_time_infos The value to remove.
+ *
+ * @return @a af_event_notification.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_remove_app_active_time_infos(data_collection_model_af_event_notification_t *af_event_notification, const data_collection_model_app_active_time_info_t* app_active_time_infos);
+
+/** Get an item from the appActiveTimeInfos array in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to examine.
+ * @param idx The index of the value to retrieve.
+ *
+ * @return The value found at the @a idx entry.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_app_active_time_info_t* data_collection_model_af_event_notification_get_entry_app_active_time_infos(const data_collection_model_af_event_notification_t *af_event_notification, size_t idx);
+
+/** Remove all entries from the appActiveTimeInfos array in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to empty appActiveTimeInfos for.
+ *
+ * @return @a af_event_notification
+ */ 
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_clear_app_active_time_infos(data_collection_model_af_event_notification_t *af_event_notification);
+
+/** Check if the sigInfos field of a AfEventNotification object is set
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to examine.
+ *
+ * @return `true` if the optional sigInfos field is set.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_af_event_notification_has_sig_infos(const data_collection_model_af_event_notification_t *af_event_notification);
+
+
+/** Get the value of the sigInfos field of a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to examine.
+ *
+ * @return the value current set for the sigInfos field.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_af_event_notification_get_sig_infos(const data_collection_model_af_event_notification_t *af_event_notification);
+
+/** Set the value of the sigInfos field in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to set the field in.
+ * @param p_sig_infos The value to copy into the AfEventNotification object.
+ *
+ * @return @a af_event_notification.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_set_sig_infos(data_collection_model_af_event_notification_t *af_event_notification, const ogs_list_t* p_sig_infos);
+
+/** Move a value to the sigInfos field in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to set the field in.
+ * @param p_sig_infos The value to move into the AfEventNotification object.
+ *
+ * @return @a af_event_notification.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_set_sig_infos_move(data_collection_model_af_event_notification_t *af_event_notification, ogs_list_t* p_sig_infos);
+
+/** Add a new item to the sigInfos array in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to add the array item to.
+ * @param sig_infos The value to add.
+ *
+ * @return @a af_event_notification.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_add_sig_infos(data_collection_model_af_event_notification_t *af_event_notification, data_collection_model_nf_signalling_info_t* sig_infos);
+
+/** Remove an item from the sigInfos array in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to remove the array value from.
+ * @param sig_infos The value to remove.
+ *
+ * @return @a af_event_notification.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_remove_sig_infos(data_collection_model_af_event_notification_t *af_event_notification, const data_collection_model_nf_signalling_info_t* sig_infos);
+
+/** Get an item from the sigInfos array in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to examine.
+ * @param idx The index of the value to retrieve.
+ *
+ * @return The value found at the @a idx entry.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_nf_signalling_info_t* data_collection_model_af_event_notification_get_entry_sig_infos(const data_collection_model_af_event_notification_t *af_event_notification, size_t idx);
+
+/** Remove all entries from the sigInfos array in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to empty sigInfos for.
+ *
+ * @return @a af_event_notification
+ */ 
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_clear_sig_infos(data_collection_model_af_event_notification_t *af_event_notification);
+
+/** Check if the ueAltitudeInfos field of a AfEventNotification object is set
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to examine.
+ *
+ * @return `true` if the optional ueAltitudeInfos field is set.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_af_event_notification_has_ue_altitude_infos(const data_collection_model_af_event_notification_t *af_event_notification);
+
+
+/** Get the value of the ueAltitudeInfos field of a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to examine.
+ *
+ * @return the value current set for the ueAltitudeInfos field.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_af_event_notification_get_ue_altitude_infos(const data_collection_model_af_event_notification_t *af_event_notification);
+
+/** Set the value of the ueAltitudeInfos field in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to set the field in.
+ * @param p_ue_altitude_infos The value to copy into the AfEventNotification object.
+ *
+ * @return @a af_event_notification.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_set_ue_altitude_infos(data_collection_model_af_event_notification_t *af_event_notification, const ogs_list_t* p_ue_altitude_infos);
+
+/** Move a value to the ueAltitudeInfos field in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to set the field in.
+ * @param p_ue_altitude_infos The value to move into the AfEventNotification object.
+ *
+ * @return @a af_event_notification.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_set_ue_altitude_infos_move(data_collection_model_af_event_notification_t *af_event_notification, ogs_list_t* p_ue_altitude_infos);
+
+/** Add a new item to the ueAltitudeInfos array in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to add the array item to.
+ * @param ue_altitude_infos The value to add.
+ *
+ * @return @a af_event_notification.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_add_ue_altitude_infos(data_collection_model_af_event_notification_t *af_event_notification, data_collection_model_ue_altitude_info_t* ue_altitude_infos);
+
+/** Remove an item from the ueAltitudeInfos array in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to remove the array value from.
+ * @param ue_altitude_infos The value to remove.
+ *
+ * @return @a af_event_notification.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_remove_ue_altitude_infos(data_collection_model_af_event_notification_t *af_event_notification, const data_collection_model_ue_altitude_info_t* ue_altitude_infos);
+
+/** Get an item from the ueAltitudeInfos array in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to examine.
+ * @param idx The index of the value to retrieve.
+ *
+ * @return The value found at the @a idx entry.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_ue_altitude_info_t* data_collection_model_af_event_notification_get_entry_ue_altitude_infos(const data_collection_model_af_event_notification_t *af_event_notification, size_t idx);
+
+/** Remove all entries from the ueAltitudeInfos array in a AfEventNotification object
+ * \public \memberof data_collection_model_af_event_notification_t
+ *
+ * @param af_event_notification The AfEventNotification object to empty ueAltitudeInfos for.
+ *
+ * @return @a af_event_notification
+ */ 
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_clear_ue_altitude_infos(data_collection_model_af_event_notification_t *af_event_notification);
 
 /** lnode helper for generating ogs_list_t nodes's of type AfEventNotification
  * \public \memberof data_collection_model_af_event_notification_t

@@ -300,6 +300,45 @@ DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_rtp_header_ext_info_t *da
  */
 DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_rtp_header_ext_info_t *data_collection_model_rtp_header_ext_info_set_pdu_set_size_active_move(data_collection_model_rtp_header_ext_info_t *rtp_header_ext_info, bool p_pdu_set_size_active);
 
+/** Check if the pduSetPduCountActive field of a RtpHeaderExtInfo object is set
+ * \public \memberof data_collection_model_rtp_header_ext_info_t
+ *
+ * @param rtp_header_ext_info The RtpHeaderExtInfo object to examine.
+ *
+ * @return `true` if the optional pduSetPduCountActive field is set.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_rtp_header_ext_info_has_pdu_set_pdu_count_active(const data_collection_model_rtp_header_ext_info_t *rtp_header_ext_info);
+
+
+/** Get the value of the pduSetPduCountActive field of a RtpHeaderExtInfo object
+ * \public \memberof data_collection_model_rtp_header_ext_info_t
+ *
+ * @param rtp_header_ext_info The RtpHeaderExtInfo object to examine.
+ *
+ * @return the value current set for the pduSetPduCountActive field.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API const bool data_collection_model_rtp_header_ext_info_is_pdu_set_pdu_count_active(const data_collection_model_rtp_header_ext_info_t *rtp_header_ext_info);
+
+/** Set the value of the pduSetPduCountActive field in a RtpHeaderExtInfo object
+ * \public \memberof data_collection_model_rtp_header_ext_info_t
+ *
+ * @param rtp_header_ext_info The RtpHeaderExtInfo object to set the field in.
+ * @param p_pdu_set_pdu_count_active The value to copy into the RtpHeaderExtInfo object.
+ *
+ * @return @a rtp_header_ext_info.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_rtp_header_ext_info_t *data_collection_model_rtp_header_ext_info_set_pdu_set_pdu_count_active(data_collection_model_rtp_header_ext_info_t *rtp_header_ext_info, const bool p_pdu_set_pdu_count_active);
+
+/** Move a value to the pduSetPduCountActive field in a RtpHeaderExtInfo object
+ * \public \memberof data_collection_model_rtp_header_ext_info_t
+ *
+ * @param rtp_header_ext_info The RtpHeaderExtInfo object to set the field in.
+ * @param p_pdu_set_pdu_count_active The value to move into the RtpHeaderExtInfo object.
+ *
+ * @return @a rtp_header_ext_info.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_rtp_header_ext_info_t *data_collection_model_rtp_header_ext_info_set_pdu_set_pdu_count_active_move(data_collection_model_rtp_header_ext_info_t *rtp_header_ext_info, bool p_pdu_set_pdu_count_active);
+
 /** lnode helper for generating ogs_list_t nodes's of type RtpHeaderExtInfo
  * \public \memberof data_collection_model_rtp_header_ext_info_t
  *

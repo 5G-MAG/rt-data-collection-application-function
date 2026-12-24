@@ -40,7 +40,9 @@ data_collection_model_rtp_header_ext_type_any_of_t;
 /** RtpHeaderExtType_anyOf enumerated values */
 typedef enum {
     DCM_RTP_HEADER_EXT_TYPE_ANY_OF_NO_VAL, /**< No value */
-    DCM_RTP_HEADER_EXT_TYPE_ANY_OF_VAL_PDU_SET_MARKING /**< PDU_SET_MARKING */
+    DCM_RTP_HEADER_EXT_TYPE_ANY_OF_VAL_PDU_SET_MARKING, /**< PDU_SET_MARKING */
+    DCM_RTP_HEADER_EXT_TYPE_ANY_OF_VAL_DYN_CHANGING_TRAFFIC_CHAR, /**< DYN_CHANGING_TRAFFIC_CHAR */
+    DCM_RTP_HEADER_EXT_TYPE_ANY_OF_VAL_EXPEDITED_TRANSFER_IND /**< EXPEDITED_TRANSFER_IND */
 } data_collection_model_rtp_header_ext_type_any_of_e;
 
 

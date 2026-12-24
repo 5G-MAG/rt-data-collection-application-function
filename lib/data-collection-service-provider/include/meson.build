@@ -29,6 +29,7 @@ libspdc_inst_includes = files('''
     data-collection-sp/AccessTokenReq.h
     data-collection-sp/AccuracyFulfilmentIndicator_anyOf.h
     data-collection-sp/AccuracyFulfilmentIndicator.h
+    data-collection-sp/ActiveTimeInfo.h
     data-collection-sp/AddrFqdn.h
     data-collection-sp/AfEvent_anyOf.h
     data-collection-sp/AfEventExposureNotif.h
@@ -37,6 +38,8 @@ libspdc_inst_includes = files('''
     data-collection-sp/AfEventNotification.h
     data-collection-sp/ANBRNetworkAssistanceInvocationRecord.h
     data-collection-sp/AnyType.h
+    data-collection-sp/AngularVelocity.h
+    data-collection-sp/AppActiveTimeInfo.h
     data-collection-sp/AppExpUeBehaviour.h
     data-collection-sp/ApplicationFlowDescription.h
     data-collection-sp/ApplicationSpecificRecord_allOf.h
@@ -54,7 +57,7 @@ libspdc_inst_includes = files('''
     data-collection-sp/CellIdentifierType_anyOf.h
     data-collection-sp/CellIdentifierType.h
     data-collection-sp/CivicAddress.h
-    data-collection-sp/ClientQosSpecification.h
+    data-collection-sp/ClientPolicySpecification.h
     data-collection-sp/CollectiveBehaviourFilter.h
     data-collection-sp/CollectiveBehaviourFilterType_anyOf.h
     data-collection-sp/CollectiveBehaviourFilterType.h
@@ -200,6 +203,14 @@ libspdc_inst_includes = files('''
     data-collection-sp/NetworkAssistanceSession.h
     data-collection-sp/NetworkAssistanceType_anyOf.h
     data-collection-sp/NetworkAssistanceType.h
+    data-collection-sp/MpxMediaInfo.h
+    data-collection-sp/MriTransferInfo.h
+    data-collection-sp/MriTransferMethod_anyOf.h
+    data-collection-sp/MriTransferMethod.h
+    data-collection-sp/NfHeartbeatInfo.h
+    data-collection-sp/NfSignallingInfo.h
+    data-collection-sp/NfSignallingInfoPerService.h
+    data-collection-sp/NfSignallingInfoPerTimeWindow.h
     data-collection-sp/NFType_anyOf.h
     data-collection-sp/NFType.h
     data-collection-sp/NoProfileMatchInfo.h
@@ -256,11 +267,13 @@ libspdc_inst_includes = files('''
     data-collection-sp/QueryParameter.h
     data-collection-sp/r_2DRelativeLocation.h
     data-collection-sp/r_3DRelativeLocation.h
+    data-collection-sp/RadialVelocity.h
     data-collection-sp/RangeDirection.h
     data-collection-sp/RedirectResponse.h
     data-collection-sp/RelativeCartesianLocation.h
     data-collection-sp/RelativeDirection_anyOf.h
     data-collection-sp/RelativeDirection.h
+    data-collection-sp/RelativeVelocityWithUncertainty.h
     data-collection-sp/ReportingInformation.h
     data-collection-sp/RtpHeaderExtInfo.h
     data-collection-sp/RtpHeaderExtType_anyOf.h
@@ -292,6 +305,9 @@ libspdc_inst_includes = files('''
     data-collection-sp/TripPlanRecord_allOf.h
     data-collection-sp/TripPlanRecord.h
     data-collection-sp/TypedLocation.h
+    data-collection-sp/ServiceName_anyOf.h
+    data-collection-sp/ServiceName.h
+    data-collection-sp/UeAltitudeInfo.h
     data-collection-sp/UeAreaIndication.h
     data-collection-sp/UeCommunicationCollection.h
     data-collection-sp/UeMobilityCollection.h
@@ -300,6 +316,10 @@ libspdc_inst_includes = files('''
     data-collection-sp/UmtLocationArea5G.h
     data-collection-sp/UncertaintyEllipse.h
     data-collection-sp/UncertaintyEllipsoid.h
+    data-collection-sp/UnitsAngularVelocity_anyOf.h
+    data-collection-sp/UnitsAngularVelocity.h
+    data-collection-sp/UnitsLinearVelocity_anyOf.h
+    data-collection-sp/UnitsLinearVelocity.h
     data-collection-sp/UnidirectionalBitRateSpecification.h
     data-collection-sp/UnidirectionalQoSSpecification.h
     data-collection-sp/Usage_anyOf.h

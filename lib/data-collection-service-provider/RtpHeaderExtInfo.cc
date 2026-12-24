@@ -28,9 +28,11 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_rtp_header_ext
 
 
 
+
 )
 {
     return reinterpret_cast<data_collection_model_rtp_header_ext_info_t*>(new std::shared_ptr<RtpHeaderExtInfo>(new RtpHeaderExtInfo(
+
 
 
 
@@ -429,6 +431,70 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_rtp_header_ext
     ValueType value(value_from);
 
     if (!obj->setPduSetSizeActive(std::move(value))) return NULL;
+
+    return obj_rtp_header_ext_info;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_rtp_header_ext_info_has_pdu_set_pdu_count_active(const data_collection_model_rtp_header_ext_info_t *obj_rtp_header_ext_info)
+{
+    if (!obj_rtp_header_ext_info) return false;
+
+    const std::shared_ptr<RtpHeaderExtInfo > &obj = *reinterpret_cast<const std::shared_ptr<RtpHeaderExtInfo >*>(obj_rtp_header_ext_info);
+    if (!obj) return false;
+
+    return obj->isPduSetPduCountActive().has_value();
+}
+
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API const bool data_collection_model_rtp_header_ext_info_is_pdu_set_pdu_count_active(const data_collection_model_rtp_header_ext_info_t *obj_rtp_header_ext_info)
+{
+    if (!obj_rtp_header_ext_info) {
+        const bool result = 0;
+        return result;
+    }
+
+    const std::shared_ptr<RtpHeaderExtInfo > &obj = *reinterpret_cast<const std::shared_ptr<RtpHeaderExtInfo >*>(obj_rtp_header_ext_info);
+    if (!obj) {
+        const bool result = 0;
+        return result;
+    }
+
+    typedef typename RtpHeaderExtInfo::PduSetPduCountActiveType ResultFromType;
+    const ResultFromType &result_from = obj->isPduSetPduCountActive();
+    const ResultFromType::value_type result = result_from.has_value()?result_from.value():ResultFromType::value_type();
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_rtp_header_ext_info_t *data_collection_model_rtp_header_ext_info_set_pdu_set_pdu_count_active(data_collection_model_rtp_header_ext_info_t *obj_rtp_header_ext_info, const bool p_pdu_set_pdu_count_active)
+{
+    if (!obj_rtp_header_ext_info) return NULL;
+
+    std::shared_ptr<RtpHeaderExtInfo > &obj = *reinterpret_cast<std::shared_ptr<RtpHeaderExtInfo >*>(obj_rtp_header_ext_info);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_pdu_set_pdu_count_active;
+    typedef typename RtpHeaderExtInfo::PduSetPduCountActiveType ValueType;
+
+    ValueType value(value_from);
+
+    if (!obj->setPduSetPduCountActive(value)) return NULL;
+
+    return obj_rtp_header_ext_info;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_rtp_header_ext_info_t *data_collection_model_rtp_header_ext_info_set_pdu_set_pdu_count_active_move(data_collection_model_rtp_header_ext_info_t *obj_rtp_header_ext_info, bool p_pdu_set_pdu_count_active)
+{
+    if (!obj_rtp_header_ext_info) return NULL;
+
+    std::shared_ptr<RtpHeaderExtInfo > &obj = *reinterpret_cast<std::shared_ptr<RtpHeaderExtInfo >*>(obj_rtp_header_ext_info);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_pdu_set_pdu_count_active;
+    typedef typename RtpHeaderExtInfo::PduSetPduCountActiveType ValueType;
+
+    ValueType value(value_from);
+
+    if (!obj->setPduSetPduCountActive(std::move(value))) return NULL;
 
     return obj_rtp_header_ext_info;
 }
