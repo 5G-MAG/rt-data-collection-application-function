@@ -9,6 +9,8 @@
 
 This repository provides a 5G Data Collection Service Provider library and Application Function. The library is designed to be used by this stand alone Application Function or to be used as an embedded service within other Application Functions such as the [5GMS Application Function](https://github.com/5G-MAG/rt-5gms-application-function). The library can provide the interfaces designated as R1-R6 in the [3GPP TS 26.531](https://www.3gpp.org/DynaReport/26531.htm) specification (See Clause 4.2). The defautl Application Function implementation here implements some of the data reports and events defined in [3GPP TS 26.531](https://www.3gpp.org/DynaReport/26531.htm), [3GPP TS 26.532](https://www.3gpp.org/DynaReport/26532.htm) and [3GPP TS 29.517](https://www.3gpp.org/DynaReport/29517.htm).
 
+The 5G APIs are taken from the 3GPP Release 19 tag [`TSG113-Rel19`](https://forge.3gpp.org/rep/all/5G_APIs/-/tags/TSG113-Rel19)
+
 Additional information can be found at: https://5g-mag.github.io/Getting-Started/pages/ue-data-collection-reporting-exposure/
 
 ### 5G Data Collection Service Provider library
@@ -36,7 +38,7 @@ sudo python3 -m pip install --upgrade meson
 
 ### Building without the regression tests
 
-If you are not planning on running the regression tests then you can use these commands on Ubuntu to install the build dependencies.
+If you are not planning on running the regression tests then you can use these commands on Ubuntu 24.04 or later to install the build dependencies. The build requires GCC 13 or later (C++20).
 
 ```bash
 sudo apt install git ninja-build build-essential flex bison libsctp-dev libgnutls28-dev libgcrypt-dev libssl-dev libidn11-dev libmongoc-dev libbson-dev libyaml-dev libnghttp2-dev libmicrohttpd-dev libcurl4-gnutls-dev libtins-dev libtalloc-dev libpcre2-dev curl wget default-jdk cmake
