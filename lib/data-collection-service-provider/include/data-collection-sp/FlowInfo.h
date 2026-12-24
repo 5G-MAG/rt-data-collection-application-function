@@ -17,6 +17,7 @@
 #error "This file can only be included from data-collection.h"
 #endif
 
+#include "MpxMediaInfo.h"
 
 /** \addtogroup dcsp_model
  * @{
@@ -289,6 +290,162 @@ DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collect
  * @return @a flow_info.
  */
 DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_set_tos_tc_move(data_collection_model_flow_info_t *flow_info, char* p_tos_tc);
+
+/** Check if the mpxMediaUlInfos field of a FlowInfo object is set
+ * \public \memberof data_collection_model_flow_info_t
+ *
+ * @param flow_info The FlowInfo object to examine.
+ *
+ * @return `true` if the optional mpxMediaUlInfos field is set.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_flow_info_has_mpx_media_ul_infos(const data_collection_model_flow_info_t *flow_info);
+
+
+/** Get the value of the mpxMediaUlInfos field of a FlowInfo object
+ * \public \memberof data_collection_model_flow_info_t
+ *
+ * @param flow_info The FlowInfo object to examine.
+ *
+ * @return the value current set for the mpxMediaUlInfos field.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_flow_info_get_mpx_media_ul_infos(const data_collection_model_flow_info_t *flow_info);
+
+/** Set the value of the mpxMediaUlInfos field in a FlowInfo object
+ * \public \memberof data_collection_model_flow_info_t
+ *
+ * @param flow_info The FlowInfo object to set the field in.
+ * @param p_mpx_media_ul_infos The value to copy into the FlowInfo object.
+ *
+ * @return @a flow_info.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_set_mpx_media_ul_infos(data_collection_model_flow_info_t *flow_info, const ogs_list_t* p_mpx_media_ul_infos);
+
+/** Move a value to the mpxMediaUlInfos field in a FlowInfo object
+ * \public \memberof data_collection_model_flow_info_t
+ *
+ * @param flow_info The FlowInfo object to set the field in.
+ * @param p_mpx_media_ul_infos The value to move into the FlowInfo object.
+ *
+ * @return @a flow_info.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_set_mpx_media_ul_infos_move(data_collection_model_flow_info_t *flow_info, ogs_list_t* p_mpx_media_ul_infos);
+
+/** Add a new item to the mpxMediaUlInfos array in a FlowInfo object
+ * \public \memberof data_collection_model_flow_info_t
+ *
+ * @param flow_info The FlowInfo object to add the array item to.
+ * @param mpx_media_ul_infos The value to add.
+ *
+ * @return @a flow_info.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_add_mpx_media_ul_infos(data_collection_model_flow_info_t *flow_info, data_collection_model_mpx_media_info_t* mpx_media_ul_infos);
+
+/** Remove an item from the mpxMediaUlInfos array in a FlowInfo object
+ * \public \memberof data_collection_model_flow_info_t
+ *
+ * @param flow_info The FlowInfo object to remove the array value from.
+ * @param mpx_media_ul_infos The value to remove.
+ *
+ * @return @a flow_info.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_remove_mpx_media_ul_infos(data_collection_model_flow_info_t *flow_info, const data_collection_model_mpx_media_info_t* mpx_media_ul_infos);
+
+/** Get an item from the mpxMediaUlInfos array in a FlowInfo object
+ * \public \memberof data_collection_model_flow_info_t
+ *
+ * @param flow_info The FlowInfo object to examine.
+ * @param idx The index of the value to retrieve.
+ *
+ * @return The value found at the @a idx entry.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_mpx_media_info_t* data_collection_model_flow_info_get_entry_mpx_media_ul_infos(const data_collection_model_flow_info_t *flow_info, size_t idx);
+
+/** Remove all entries from the mpxMediaUlInfos array in a FlowInfo object
+ * \public \memberof data_collection_model_flow_info_t
+ *
+ * @param flow_info The FlowInfo object to empty mpxMediaUlInfos for.
+ *
+ * @return @a flow_info
+ */ 
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_clear_mpx_media_ul_infos(data_collection_model_flow_info_t *flow_info);
+
+/** Check if the mpxMediaDlInfos field of a FlowInfo object is set
+ * \public \memberof data_collection_model_flow_info_t
+ *
+ * @param flow_info The FlowInfo object to examine.
+ *
+ * @return `true` if the optional mpxMediaDlInfos field is set.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_flow_info_has_mpx_media_dl_infos(const data_collection_model_flow_info_t *flow_info);
+
+
+/** Get the value of the mpxMediaDlInfos field of a FlowInfo object
+ * \public \memberof data_collection_model_flow_info_t
+ *
+ * @param flow_info The FlowInfo object to examine.
+ *
+ * @return the value current set for the mpxMediaDlInfos field.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_flow_info_get_mpx_media_dl_infos(const data_collection_model_flow_info_t *flow_info);
+
+/** Set the value of the mpxMediaDlInfos field in a FlowInfo object
+ * \public \memberof data_collection_model_flow_info_t
+ *
+ * @param flow_info The FlowInfo object to set the field in.
+ * @param p_mpx_media_dl_infos The value to copy into the FlowInfo object.
+ *
+ * @return @a flow_info.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_set_mpx_media_dl_infos(data_collection_model_flow_info_t *flow_info, const ogs_list_t* p_mpx_media_dl_infos);
+
+/** Move a value to the mpxMediaDlInfos field in a FlowInfo object
+ * \public \memberof data_collection_model_flow_info_t
+ *
+ * @param flow_info The FlowInfo object to set the field in.
+ * @param p_mpx_media_dl_infos The value to move into the FlowInfo object.
+ *
+ * @return @a flow_info.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_set_mpx_media_dl_infos_move(data_collection_model_flow_info_t *flow_info, ogs_list_t* p_mpx_media_dl_infos);
+
+/** Add a new item to the mpxMediaDlInfos array in a FlowInfo object
+ * \public \memberof data_collection_model_flow_info_t
+ *
+ * @param flow_info The FlowInfo object to add the array item to.
+ * @param mpx_media_dl_infos The value to add.
+ *
+ * @return @a flow_info.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_add_mpx_media_dl_infos(data_collection_model_flow_info_t *flow_info, data_collection_model_mpx_media_info_t* mpx_media_dl_infos);
+
+/** Remove an item from the mpxMediaDlInfos array in a FlowInfo object
+ * \public \memberof data_collection_model_flow_info_t
+ *
+ * @param flow_info The FlowInfo object to remove the array value from.
+ * @param mpx_media_dl_infos The value to remove.
+ *
+ * @return @a flow_info.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_remove_mpx_media_dl_infos(data_collection_model_flow_info_t *flow_info, const data_collection_model_mpx_media_info_t* mpx_media_dl_infos);
+
+/** Get an item from the mpxMediaDlInfos array in a FlowInfo object
+ * \public \memberof data_collection_model_flow_info_t
+ *
+ * @param flow_info The FlowInfo object to examine.
+ * @param idx The index of the value to retrieve.
+ *
+ * @return The value found at the @a idx entry.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_mpx_media_info_t* data_collection_model_flow_info_get_entry_mpx_media_dl_infos(const data_collection_model_flow_info_t *flow_info, size_t idx);
+
+/** Remove all entries from the mpxMediaDlInfos array in a FlowInfo object
+ * \public \memberof data_collection_model_flow_info_t
+ *
+ * @param flow_info The FlowInfo object to empty mpxMediaDlInfos for.
+ *
+ * @return @a flow_info
+ */ 
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_clear_mpx_media_dl_infos(data_collection_model_flow_info_t *flow_info);
 
 /** lnode helper for generating ogs_list_t nodes's of type FlowInfo
  * \public \memberof data_collection_model_flow_info_t

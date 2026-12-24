@@ -19,6 +19,7 @@
 
 #include "IpAddr.h"
 #include "Exception.h"
+#include "TimeWindow.h"
 #include "LocationArea5G.h"
 #include "CollectiveBehaviourFilter.h"
 
@@ -809,6 +810,84 @@ DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_exception_t* data_c
  * @return @a event_filter
  */ 
 DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_event_filter_t *data_collection_model_event_filter_clear_exception_reqs(data_collection_model_event_filter_t *event_filter);
+
+/** Check if the tws field of a EventFilter object is set
+ * \public \memberof data_collection_model_event_filter_t
+ *
+ * @param event_filter The EventFilter object to examine.
+ *
+ * @return `true` if the optional tws field is set.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_event_filter_has_tws(const data_collection_model_event_filter_t *event_filter);
+
+
+/** Get the value of the tws field of a EventFilter object
+ * \public \memberof data_collection_model_event_filter_t
+ *
+ * @param event_filter The EventFilter object to examine.
+ *
+ * @return the value current set for the tws field.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_event_filter_get_tws(const data_collection_model_event_filter_t *event_filter);
+
+/** Set the value of the tws field in a EventFilter object
+ * \public \memberof data_collection_model_event_filter_t
+ *
+ * @param event_filter The EventFilter object to set the field in.
+ * @param p_tws The value to copy into the EventFilter object.
+ *
+ * @return @a event_filter.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_event_filter_t *data_collection_model_event_filter_set_tws(data_collection_model_event_filter_t *event_filter, const ogs_list_t* p_tws);
+
+/** Move a value to the tws field in a EventFilter object
+ * \public \memberof data_collection_model_event_filter_t
+ *
+ * @param event_filter The EventFilter object to set the field in.
+ * @param p_tws The value to move into the EventFilter object.
+ *
+ * @return @a event_filter.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_event_filter_t *data_collection_model_event_filter_set_tws_move(data_collection_model_event_filter_t *event_filter, ogs_list_t* p_tws);
+
+/** Add a new item to the tws array in a EventFilter object
+ * \public \memberof data_collection_model_event_filter_t
+ *
+ * @param event_filter The EventFilter object to add the array item to.
+ * @param tws The value to add.
+ *
+ * @return @a event_filter.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_event_filter_t *data_collection_model_event_filter_add_tws(data_collection_model_event_filter_t *event_filter, data_collection_model_time_window_t* tws);
+
+/** Remove an item from the tws array in a EventFilter object
+ * \public \memberof data_collection_model_event_filter_t
+ *
+ * @param event_filter The EventFilter object to remove the array value from.
+ * @param tws The value to remove.
+ *
+ * @return @a event_filter.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_event_filter_t *data_collection_model_event_filter_remove_tws(data_collection_model_event_filter_t *event_filter, const data_collection_model_time_window_t* tws);
+
+/** Get an item from the tws array in a EventFilter object
+ * \public \memberof data_collection_model_event_filter_t
+ *
+ * @param event_filter The EventFilter object to examine.
+ * @param idx The index of the value to retrieve.
+ *
+ * @return The value found at the @a idx entry.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_time_window_t* data_collection_model_event_filter_get_entry_tws(const data_collection_model_event_filter_t *event_filter, size_t idx);
+
+/** Remove all entries from the tws array in a EventFilter object
+ * \public \memberof data_collection_model_event_filter_t
+ *
+ * @param event_filter The EventFilter object to empty tws for.
+ *
+ * @return @a event_filter
+ */ 
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_event_filter_t *data_collection_model_event_filter_clear_tws(data_collection_model_event_filter_t *event_filter);
 
 /** lnode helper for generating ogs_list_t nodes's of type EventFilter
  * \public \memberof data_collection_model_event_filter_t

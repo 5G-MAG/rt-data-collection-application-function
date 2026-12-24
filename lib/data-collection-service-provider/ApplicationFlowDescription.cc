@@ -29,9 +29,13 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_fl
 
 
 
+
+
 )
 {
     return reinterpret_cast<data_collection_model_application_flow_description_t*>(new std::shared_ptr<ApplicationFlowDescription>(new ApplicationFlowDescription(
+
+
 
 
 
@@ -494,6 +498,372 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_fl
     data_collection_model_protocol_description_free
 (p_media_transport_parameters);
 
+    return obj_application_flow_description;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_application_flow_description_has_uplink_multiplexed_media_infos(const data_collection_model_application_flow_description_t *obj_application_flow_description)
+{
+    if (!obj_application_flow_description) return false;
+
+    const std::shared_ptr<ApplicationFlowDescription > &obj = *reinterpret_cast<const std::shared_ptr<ApplicationFlowDescription >*>(obj_application_flow_description);
+    if (!obj) return false;
+
+    return obj->getUplinkMultiplexedMediaInfos().has_value();
+}
+
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_application_flow_description_get_uplink_multiplexed_media_infos(const data_collection_model_application_flow_description_t *obj_application_flow_description)
+{
+    if (!obj_application_flow_description) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    const std::shared_ptr<ApplicationFlowDescription > &obj = *reinterpret_cast<const std::shared_ptr<ApplicationFlowDescription >*>(obj_application_flow_description);
+    if (!obj) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    typedef typename ApplicationFlowDescription::UplinkMultiplexedMediaInfosType ResultFromType;
+    const ResultFromType &result_from = obj->getUplinkMultiplexedMediaInfos();
+    ogs_list_t *result = reinterpret_cast<ogs_list_t*>(result_from.has_value()?ogs_calloc(1, sizeof(*result)):nullptr);
+    if (result_from.has_value()) {
+
+    typedef typename ResultFromType::value_type::value_type ItemType;
+    for (const ItemType &item : result_from.value()) {
+        data_collection_lnode_t *node = nullptr;
+        data_collection_model_mpx_media_info_t *item_obj = reinterpret_cast<data_collection_model_mpx_media_info_t*>(item.has_value()?new std::shared_ptr<MpxMediaInfo >(item.value()):nullptr);
+        if (item_obj) {
+    	node = data_collection_model_mpx_media_info_make_lnode(item_obj);
+        }
+        
+        if (node) ogs_list_add(result, node);
+    }}
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_set_uplink_multiplexed_media_infos(data_collection_model_application_flow_description_t *obj_application_flow_description, const ogs_list_t* p_uplink_multiplexed_media_infos)
+{
+    if (!obj_application_flow_description) return NULL;
+
+    std::shared_ptr<ApplicationFlowDescription > &obj = *reinterpret_cast<std::shared_ptr<ApplicationFlowDescription >*>(obj_application_flow_description);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_uplink_multiplexed_media_infos;
+    typedef typename ApplicationFlowDescription::UplinkMultiplexedMediaInfosType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setUplinkMultiplexedMediaInfos(value)) return NULL;
+
+    return obj_application_flow_description;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_set_uplink_multiplexed_media_infos_move(data_collection_model_application_flow_description_t *obj_application_flow_description, ogs_list_t* p_uplink_multiplexed_media_infos)
+{
+    if (!obj_application_flow_description) return NULL;
+
+    std::shared_ptr<ApplicationFlowDescription > &obj = *reinterpret_cast<std::shared_ptr<ApplicationFlowDescription >*>(obj_application_flow_description);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_uplink_multiplexed_media_infos;
+    typedef typename ApplicationFlowDescription::UplinkMultiplexedMediaInfosType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setUplinkMultiplexedMediaInfos(std::move(value))) return NULL;
+    data_collection_list_free
+(p_uplink_multiplexed_media_infos);
+
+    return obj_application_flow_description;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_add_uplink_multiplexed_media_infos(data_collection_model_application_flow_description_t *obj_application_flow_description, data_collection_model_mpx_media_info_t* p_uplink_multiplexed_media_infos)
+{
+    if (!obj_application_flow_description) return NULL;
+
+    std::shared_ptr<ApplicationFlowDescription > &obj = *reinterpret_cast<std::shared_ptr<ApplicationFlowDescription >*>(obj_application_flow_description);
+    if (!obj) return NULL;
+
+    typedef typename ApplicationFlowDescription::UplinkMultiplexedMediaInfosType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    const auto &value_from = p_uplink_multiplexed_media_infos;
+
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    data_collection_model_mpx_media_info_free
+(p_uplink_multiplexed_media_infos);
+    if (value) obj->addUplinkMultiplexedMediaInfos(value.value());
+    return obj_application_flow_description;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_remove_uplink_multiplexed_media_infos(data_collection_model_application_flow_description_t *obj_application_flow_description, const data_collection_model_mpx_media_info_t* p_uplink_multiplexed_media_infos)
+{
+    if (!obj_application_flow_description) return NULL;
+
+    std::shared_ptr<ApplicationFlowDescription > &obj = *reinterpret_cast<std::shared_ptr<ApplicationFlowDescription >*>(obj_application_flow_description);
+    if (!obj) return NULL;
+
+    typedef typename ApplicationFlowDescription::UplinkMultiplexedMediaInfosType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    auto &value_from = p_uplink_multiplexed_media_infos;
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    obj->removeUplinkMultiplexedMediaInfos(value);
+    return obj_application_flow_description;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_mpx_media_info_t* data_collection_model_application_flow_description_get_entry_uplink_multiplexed_media_infos(const data_collection_model_application_flow_description_t *obj_application_flow_description, size_t idx)
+{
+    if (!obj_application_flow_description) {
+        const data_collection_model_mpx_media_info_t *result = NULL;
+
+        return result;
+    }
+
+    const std::shared_ptr<ApplicationFlowDescription > &obj = *reinterpret_cast<const std::shared_ptr<ApplicationFlowDescription >*>(obj_application_flow_description);
+    if (!obj) {
+        const data_collection_model_mpx_media_info_t *result = NULL;
+
+        return result;
+    }
+
+    const ApplicationFlowDescription::UplinkMultiplexedMediaInfosType &container = obj->getUplinkMultiplexedMediaInfos();
+    if (!container.has_value()) {
+        const data_collection_model_mpx_media_info_t *result = NULL;
+
+        return result;
+    }
+
+    auto itr = container.value().cbegin();
+    while (idx > 0 && itr != container.value().cend()) {
+        ++itr;
+        --idx;
+    }
+    if (itr == container.value().cend()) {
+        const data_collection_model_mpx_media_info_t *result = NULL;
+
+        return result;
+    }
+    typedef typename ApplicationFlowDescription::UplinkMultiplexedMediaInfosItemType ResultFromType;
+    const ResultFromType &result_from = *itr;
+    const data_collection_model_mpx_media_info_t *result = reinterpret_cast<const data_collection_model_mpx_media_info_t*>(result_from.has_value()?&result_from.value():nullptr);
+
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_clear_uplink_multiplexed_media_infos(data_collection_model_application_flow_description_t *obj_application_flow_description)
+{
+    if (!obj_application_flow_description) return NULL;
+
+    std::shared_ptr<ApplicationFlowDescription > &obj = *reinterpret_cast<std::shared_ptr<ApplicationFlowDescription >*>(obj_application_flow_description);
+    if (!obj) return NULL;
+
+    obj->clearUplinkMultiplexedMediaInfos();
+    return obj_application_flow_description;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_application_flow_description_has_downlink_multiplexed_media_infos(const data_collection_model_application_flow_description_t *obj_application_flow_description)
+{
+    if (!obj_application_flow_description) return false;
+
+    const std::shared_ptr<ApplicationFlowDescription > &obj = *reinterpret_cast<const std::shared_ptr<ApplicationFlowDescription >*>(obj_application_flow_description);
+    if (!obj) return false;
+
+    return obj->getDownlinkMultiplexedMediaInfos().has_value();
+}
+
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_application_flow_description_get_downlink_multiplexed_media_infos(const data_collection_model_application_flow_description_t *obj_application_flow_description)
+{
+    if (!obj_application_flow_description) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    const std::shared_ptr<ApplicationFlowDescription > &obj = *reinterpret_cast<const std::shared_ptr<ApplicationFlowDescription >*>(obj_application_flow_description);
+    if (!obj) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    typedef typename ApplicationFlowDescription::DownlinkMultiplexedMediaInfosType ResultFromType;
+    const ResultFromType &result_from = obj->getDownlinkMultiplexedMediaInfos();
+    ogs_list_t *result = reinterpret_cast<ogs_list_t*>(result_from.has_value()?ogs_calloc(1, sizeof(*result)):nullptr);
+    if (result_from.has_value()) {
+
+    typedef typename ResultFromType::value_type::value_type ItemType;
+    for (const ItemType &item : result_from.value()) {
+        data_collection_lnode_t *node = nullptr;
+        data_collection_model_mpx_media_info_t *item_obj = reinterpret_cast<data_collection_model_mpx_media_info_t*>(item.has_value()?new std::shared_ptr<MpxMediaInfo >(item.value()):nullptr);
+        if (item_obj) {
+    	node = data_collection_model_mpx_media_info_make_lnode(item_obj);
+        }
+        
+        if (node) ogs_list_add(result, node);
+    }}
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_set_downlink_multiplexed_media_infos(data_collection_model_application_flow_description_t *obj_application_flow_description, const ogs_list_t* p_downlink_multiplexed_media_infos)
+{
+    if (!obj_application_flow_description) return NULL;
+
+    std::shared_ptr<ApplicationFlowDescription > &obj = *reinterpret_cast<std::shared_ptr<ApplicationFlowDescription >*>(obj_application_flow_description);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_downlink_multiplexed_media_infos;
+    typedef typename ApplicationFlowDescription::DownlinkMultiplexedMediaInfosType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setDownlinkMultiplexedMediaInfos(value)) return NULL;
+
+    return obj_application_flow_description;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_set_downlink_multiplexed_media_infos_move(data_collection_model_application_flow_description_t *obj_application_flow_description, ogs_list_t* p_downlink_multiplexed_media_infos)
+{
+    if (!obj_application_flow_description) return NULL;
+
+    std::shared_ptr<ApplicationFlowDescription > &obj = *reinterpret_cast<std::shared_ptr<ApplicationFlowDescription >*>(obj_application_flow_description);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_downlink_multiplexed_media_infos;
+    typedef typename ApplicationFlowDescription::DownlinkMultiplexedMediaInfosType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setDownlinkMultiplexedMediaInfos(std::move(value))) return NULL;
+    data_collection_list_free
+(p_downlink_multiplexed_media_infos);
+
+    return obj_application_flow_description;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_add_downlink_multiplexed_media_infos(data_collection_model_application_flow_description_t *obj_application_flow_description, data_collection_model_mpx_media_info_t* p_downlink_multiplexed_media_infos)
+{
+    if (!obj_application_flow_description) return NULL;
+
+    std::shared_ptr<ApplicationFlowDescription > &obj = *reinterpret_cast<std::shared_ptr<ApplicationFlowDescription >*>(obj_application_flow_description);
+    if (!obj) return NULL;
+
+    typedef typename ApplicationFlowDescription::DownlinkMultiplexedMediaInfosType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    const auto &value_from = p_downlink_multiplexed_media_infos;
+
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    data_collection_model_mpx_media_info_free
+(p_downlink_multiplexed_media_infos);
+    if (value) obj->addDownlinkMultiplexedMediaInfos(value.value());
+    return obj_application_flow_description;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_remove_downlink_multiplexed_media_infos(data_collection_model_application_flow_description_t *obj_application_flow_description, const data_collection_model_mpx_media_info_t* p_downlink_multiplexed_media_infos)
+{
+    if (!obj_application_flow_description) return NULL;
+
+    std::shared_ptr<ApplicationFlowDescription > &obj = *reinterpret_cast<std::shared_ptr<ApplicationFlowDescription >*>(obj_application_flow_description);
+    if (!obj) return NULL;
+
+    typedef typename ApplicationFlowDescription::DownlinkMultiplexedMediaInfosType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    auto &value_from = p_downlink_multiplexed_media_infos;
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    obj->removeDownlinkMultiplexedMediaInfos(value);
+    return obj_application_flow_description;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_mpx_media_info_t* data_collection_model_application_flow_description_get_entry_downlink_multiplexed_media_infos(const data_collection_model_application_flow_description_t *obj_application_flow_description, size_t idx)
+{
+    if (!obj_application_flow_description) {
+        const data_collection_model_mpx_media_info_t *result = NULL;
+
+        return result;
+    }
+
+    const std::shared_ptr<ApplicationFlowDescription > &obj = *reinterpret_cast<const std::shared_ptr<ApplicationFlowDescription >*>(obj_application_flow_description);
+    if (!obj) {
+        const data_collection_model_mpx_media_info_t *result = NULL;
+
+        return result;
+    }
+
+    const ApplicationFlowDescription::DownlinkMultiplexedMediaInfosType &container = obj->getDownlinkMultiplexedMediaInfos();
+    if (!container.has_value()) {
+        const data_collection_model_mpx_media_info_t *result = NULL;
+
+        return result;
+    }
+
+    auto itr = container.value().cbegin();
+    while (idx > 0 && itr != container.value().cend()) {
+        ++itr;
+        --idx;
+    }
+    if (itr == container.value().cend()) {
+        const data_collection_model_mpx_media_info_t *result = NULL;
+
+        return result;
+    }
+    typedef typename ApplicationFlowDescription::DownlinkMultiplexedMediaInfosItemType ResultFromType;
+    const ResultFromType &result_from = *itr;
+    const data_collection_model_mpx_media_info_t *result = reinterpret_cast<const data_collection_model_mpx_media_info_t*>(result_from.has_value()?&result_from.value():nullptr);
+
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_clear_downlink_multiplexed_media_infos(data_collection_model_application_flow_description_t *obj_application_flow_description)
+{
+    if (!obj_application_flow_description) return NULL;
+
+    std::shared_ptr<ApplicationFlowDescription > &obj = *reinterpret_cast<std::shared_ptr<ApplicationFlowDescription >*>(obj_application_flow_description);
+    if (!obj) return NULL;
+
+    obj->clearDownlinkMultiplexedMediaInfos();
     return obj_application_flow_description;
 }
 

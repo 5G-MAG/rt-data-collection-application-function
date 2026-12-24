@@ -222,20 +222,14 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_nwdaf_event_an
         return DCM_NWDAF_EVENT_ANY_OF_VAL_E2_E_DATA_VOL_TRANS_TIME;
     case NwdafEvent_anyOf::Enum::VAL_MOVEMENT_BEHAVIOUR:
         return DCM_NWDAF_EVENT_ANY_OF_VAL_MOVEMENT_BEHAVIOUR;
-    case NwdafEvent_anyOf::Enum::VAL_NUM_OF_UE:
-        return DCM_NWDAF_EVENT_ANY_OF_VAL_NUM_OF_UE;
-    case NwdafEvent_anyOf::Enum::VAL_MOV_UE_RATIO:
-        return DCM_NWDAF_EVENT_ANY_OF_VAL_MOV_UE_RATIO;
-    case NwdafEvent_anyOf::Enum::VAL_AVR_SPEED:
-        return DCM_NWDAF_EVENT_ANY_OF_VAL_AVR_SPEED;
-    case NwdafEvent_anyOf::Enum::VAL_SPEED_THRESHOLD:
-        return DCM_NWDAF_EVENT_ANY_OF_VAL_SPEED_THRESHOLD;
-    case NwdafEvent_anyOf::Enum::VAL_MOV_UE_DIRECTION:
-        return DCM_NWDAF_EVENT_ANY_OF_VAL_MOV_UE_DIRECTION;
     case NwdafEvent_anyOf::Enum::VAL_LOC_ACCURACY:
         return DCM_NWDAF_EVENT_ANY_OF_VAL_LOC_ACCURACY;
     case NwdafEvent_anyOf::Enum::VAL_RELATIVE_PROXIMITY:
         return DCM_NWDAF_EVENT_ANY_OF_VAL_RELATIVE_PROXIMITY;
+    case NwdafEvent_anyOf::Enum::VAL_SIGNALLING_STORM:
+        return DCM_NWDAF_EVENT_ANY_OF_VAL_SIGNALLING_STORM;
+    case NwdafEvent_anyOf::Enum::VAL_QOS_POLICY_ASSIST:
+        return DCM_NWDAF_EVENT_ANY_OF_VAL_QOS_POLICY_ASSIST;
     default:
         break;
     }
@@ -316,26 +310,17 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_nwdaf_eve
     case DCM_NWDAF_EVENT_ANY_OF_VAL_MOVEMENT_BEHAVIOUR:
         *obj = NwdafEvent_anyOf::Enum::VAL_MOVEMENT_BEHAVIOUR;
         return true;
-    case DCM_NWDAF_EVENT_ANY_OF_VAL_NUM_OF_UE:
-        *obj = NwdafEvent_anyOf::Enum::VAL_NUM_OF_UE;
-        return true;
-    case DCM_NWDAF_EVENT_ANY_OF_VAL_MOV_UE_RATIO:
-        *obj = NwdafEvent_anyOf::Enum::VAL_MOV_UE_RATIO;
-        return true;
-    case DCM_NWDAF_EVENT_ANY_OF_VAL_AVR_SPEED:
-        *obj = NwdafEvent_anyOf::Enum::VAL_AVR_SPEED;
-        return true;
-    case DCM_NWDAF_EVENT_ANY_OF_VAL_SPEED_THRESHOLD:
-        *obj = NwdafEvent_anyOf::Enum::VAL_SPEED_THRESHOLD;
-        return true;
-    case DCM_NWDAF_EVENT_ANY_OF_VAL_MOV_UE_DIRECTION:
-        *obj = NwdafEvent_anyOf::Enum::VAL_MOV_UE_DIRECTION;
-        return true;
     case DCM_NWDAF_EVENT_ANY_OF_VAL_LOC_ACCURACY:
         *obj = NwdafEvent_anyOf::Enum::VAL_LOC_ACCURACY;
         return true;
     case DCM_NWDAF_EVENT_ANY_OF_VAL_RELATIVE_PROXIMITY:
         *obj = NwdafEvent_anyOf::Enum::VAL_RELATIVE_PROXIMITY;
+        return true;
+    case DCM_NWDAF_EVENT_ANY_OF_VAL_SIGNALLING_STORM:
+        *obj = NwdafEvent_anyOf::Enum::VAL_SIGNALLING_STORM;
+        return true;
+    case DCM_NWDAF_EVENT_ANY_OF_VAL_QOS_POLICY_ASSIST:
+        *obj = NwdafEvent_anyOf::Enum::VAL_QOS_POLICY_ASSIST;
         return true;
     default:
         break;

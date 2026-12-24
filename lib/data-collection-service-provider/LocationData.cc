@@ -55,9 +55,11 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_location_data_
 
 
 
+
 )
 {
     return reinterpret_cast<data_collection_model_location_data_t*>(new std::shared_ptr<LocationData>(new LocationData(
+
 
 
 
@@ -2485,6 +2487,70 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_location_data_
     if (!obj->setIntegrityResult(std::move(value))) return NULL;
     data_collection_model_integrity_result_free
 (p_integrity_result);
+
+    return obj_location_data;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_location_data_has_nrppa_periodic_ind(const data_collection_model_location_data_t *obj_location_data)
+{
+    if (!obj_location_data) return false;
+
+    const std::shared_ptr<LocationData > &obj = *reinterpret_cast<const std::shared_ptr<LocationData >*>(obj_location_data);
+    if (!obj) return false;
+
+    return obj->isNrppaPeriodicInd().has_value();
+}
+
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API const bool data_collection_model_location_data_is_nrppa_periodic_ind(const data_collection_model_location_data_t *obj_location_data)
+{
+    if (!obj_location_data) {
+        const bool result = 0;
+        return result;
+    }
+
+    const std::shared_ptr<LocationData > &obj = *reinterpret_cast<const std::shared_ptr<LocationData >*>(obj_location_data);
+    if (!obj) {
+        const bool result = 0;
+        return result;
+    }
+
+    typedef typename LocationData::NrppaPeriodicIndType ResultFromType;
+    const ResultFromType &result_from = obj->isNrppaPeriodicInd();
+    const ResultFromType::value_type result = result_from.has_value()?result_from.value():ResultFromType::value_type();
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_location_data_t *data_collection_model_location_data_set_nrppa_periodic_ind(data_collection_model_location_data_t *obj_location_data, const bool p_nrppa_periodic_ind)
+{
+    if (!obj_location_data) return NULL;
+
+    std::shared_ptr<LocationData > &obj = *reinterpret_cast<std::shared_ptr<LocationData >*>(obj_location_data);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_nrppa_periodic_ind;
+    typedef typename LocationData::NrppaPeriodicIndType ValueType;
+
+    ValueType value(value_from);
+
+    if (!obj->setNrppaPeriodicInd(value)) return NULL;
+
+    return obj_location_data;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_location_data_t *data_collection_model_location_data_set_nrppa_periodic_ind_move(data_collection_model_location_data_t *obj_location_data, bool p_nrppa_periodic_ind)
+{
+    if (!obj_location_data) return NULL;
+
+    std::shared_ptr<LocationData > &obj = *reinterpret_cast<std::shared_ptr<LocationData >*>(obj_location_data);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_nrppa_periodic_ind;
+    typedef typename LocationData::NrppaPeriodicIndType ValueType;
+
+    ValueType value(value_from);
+
+    if (!obj->setNrppaPeriodicInd(std::move(value))) return NULL;
 
     return obj_location_data;
 }

@@ -1292,6 +1292,45 @@ DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_access_token_req_t *data_
  */
 DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_access_token_req_t *data_collection_model_access_token_req_set_source_vendor_id_move(data_collection_model_access_token_req_t *access_token_req, char* p_source_vendor_id);
 
+/** Check if the afId field of a AccessTokenReq object is set
+ * \public \memberof data_collection_model_access_token_req_t
+ *
+ * @param access_token_req The AccessTokenReq object to examine.
+ *
+ * @return `true` if the optional afId field is set.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_access_token_req_has_af_id(const data_collection_model_access_token_req_t *access_token_req);
+
+
+/** Get the value of the afId field of a AccessTokenReq object
+ * \public \memberof data_collection_model_access_token_req_t
+ *
+ * @param access_token_req The AccessTokenReq object to examine.
+ *
+ * @return the value current set for the afId field.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API const char* data_collection_model_access_token_req_get_af_id(const data_collection_model_access_token_req_t *access_token_req);
+
+/** Set the value of the afId field in a AccessTokenReq object
+ * \public \memberof data_collection_model_access_token_req_t
+ *
+ * @param access_token_req The AccessTokenReq object to set the field in.
+ * @param p_af_id The value to copy into the AccessTokenReq object.
+ *
+ * @return @a access_token_req.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_access_token_req_t *data_collection_model_access_token_req_set_af_id(data_collection_model_access_token_req_t *access_token_req, const char* p_af_id);
+
+/** Move a value to the afId field in a AccessTokenReq object
+ * \public \memberof data_collection_model_access_token_req_t
+ *
+ * @param access_token_req The AccessTokenReq object to set the field in.
+ * @param p_af_id The value to move into the AccessTokenReq object.
+ *
+ * @return @a access_token_req.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_access_token_req_t *data_collection_model_access_token_req_set_af_id_move(data_collection_model_access_token_req_t *access_token_req, char* p_af_id);
+
 /** lnode helper for generating ogs_list_t nodes's of type AccessTokenReq
  * \public \memberof data_collection_model_access_token_req_t
  *

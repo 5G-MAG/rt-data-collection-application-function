@@ -34,9 +34,11 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_event_filter_t
 
 
 
+
 )
 {
     return reinterpret_cast<data_collection_model_event_filter_t*>(new std::shared_ptr<EventFilter>(new EventFilter(
+
 
 
 
@@ -1646,6 +1648,189 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_event_filter_t
     if (!obj) return NULL;
 
     obj->clearExceptionReqs();
+    return obj_event_filter;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_event_filter_has_tws(const data_collection_model_event_filter_t *obj_event_filter)
+{
+    if (!obj_event_filter) return false;
+
+    const std::shared_ptr<EventFilter > &obj = *reinterpret_cast<const std::shared_ptr<EventFilter >*>(obj_event_filter);
+    if (!obj) return false;
+
+    return obj->getTws().has_value();
+}
+
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_event_filter_get_tws(const data_collection_model_event_filter_t *obj_event_filter)
+{
+    if (!obj_event_filter) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    const std::shared_ptr<EventFilter > &obj = *reinterpret_cast<const std::shared_ptr<EventFilter >*>(obj_event_filter);
+    if (!obj) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    typedef typename EventFilter::TwsType ResultFromType;
+    const ResultFromType &result_from = obj->getTws();
+    ogs_list_t *result = reinterpret_cast<ogs_list_t*>(result_from.has_value()?ogs_calloc(1, sizeof(*result)):nullptr);
+    if (result_from.has_value()) {
+
+    typedef typename ResultFromType::value_type::value_type ItemType;
+    for (const ItemType &item : result_from.value()) {
+        data_collection_lnode_t *node = nullptr;
+        data_collection_model_time_window_t *item_obj = reinterpret_cast<data_collection_model_time_window_t*>(item.has_value()?new std::shared_ptr<TimeWindow >(item.value()):nullptr);
+        if (item_obj) {
+    	node = data_collection_model_time_window_make_lnode(item_obj);
+        }
+        
+        if (node) ogs_list_add(result, node);
+    }}
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_event_filter_t *data_collection_model_event_filter_set_tws(data_collection_model_event_filter_t *obj_event_filter, const ogs_list_t* p_tws)
+{
+    if (!obj_event_filter) return NULL;
+
+    std::shared_ptr<EventFilter > &obj = *reinterpret_cast<std::shared_ptr<EventFilter >*>(obj_event_filter);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_tws;
+    typedef typename EventFilter::TwsType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setTws(value)) return NULL;
+
+    return obj_event_filter;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_event_filter_t *data_collection_model_event_filter_set_tws_move(data_collection_model_event_filter_t *obj_event_filter, ogs_list_t* p_tws)
+{
+    if (!obj_event_filter) return NULL;
+
+    std::shared_ptr<EventFilter > &obj = *reinterpret_cast<std::shared_ptr<EventFilter >*>(obj_event_filter);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_tws;
+    typedef typename EventFilter::TwsType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setTws(std::move(value))) return NULL;
+    data_collection_list_free
+(p_tws);
+
+    return obj_event_filter;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_event_filter_t *data_collection_model_event_filter_add_tws(data_collection_model_event_filter_t *obj_event_filter, data_collection_model_time_window_t* p_tws)
+{
+    if (!obj_event_filter) return NULL;
+
+    std::shared_ptr<EventFilter > &obj = *reinterpret_cast<std::shared_ptr<EventFilter >*>(obj_event_filter);
+    if (!obj) return NULL;
+
+    typedef typename EventFilter::TwsType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    const auto &value_from = p_tws;
+
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    data_collection_model_time_window_free
+(p_tws);
+    if (value) obj->addTws(value.value());
+    return obj_event_filter;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_event_filter_t *data_collection_model_event_filter_remove_tws(data_collection_model_event_filter_t *obj_event_filter, const data_collection_model_time_window_t* p_tws)
+{
+    if (!obj_event_filter) return NULL;
+
+    std::shared_ptr<EventFilter > &obj = *reinterpret_cast<std::shared_ptr<EventFilter >*>(obj_event_filter);
+    if (!obj) return NULL;
+
+    typedef typename EventFilter::TwsType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    auto &value_from = p_tws;
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    obj->removeTws(value);
+    return obj_event_filter;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_time_window_t* data_collection_model_event_filter_get_entry_tws(const data_collection_model_event_filter_t *obj_event_filter, size_t idx)
+{
+    if (!obj_event_filter) {
+        const data_collection_model_time_window_t *result = NULL;
+
+        return result;
+    }
+
+    const std::shared_ptr<EventFilter > &obj = *reinterpret_cast<const std::shared_ptr<EventFilter >*>(obj_event_filter);
+    if (!obj) {
+        const data_collection_model_time_window_t *result = NULL;
+
+        return result;
+    }
+
+    const EventFilter::TwsType &container = obj->getTws();
+    if (!container.has_value()) {
+        const data_collection_model_time_window_t *result = NULL;
+
+        return result;
+    }
+
+    auto itr = container.value().cbegin();
+    while (idx > 0 && itr != container.value().cend()) {
+        ++itr;
+        --idx;
+    }
+    if (itr == container.value().cend()) {
+        const data_collection_model_time_window_t *result = NULL;
+
+        return result;
+    }
+    typedef typename EventFilter::TwsItemType ResultFromType;
+    const ResultFromType &result_from = *itr;
+    const data_collection_model_time_window_t *result = reinterpret_cast<const data_collection_model_time_window_t*>(result_from.has_value()?&result_from.value():nullptr);
+
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_event_filter_t *data_collection_model_event_filter_clear_tws(data_collection_model_event_filter_t *obj_event_filter)
+{
+    if (!obj_event_filter) return NULL;
+
+    std::shared_ptr<EventFilter > &obj = *reinterpret_cast<std::shared_ptr<EventFilter >*>(obj_event_filter);
+    if (!obj) return NULL;
+
+    obj->clearTws();
     return obj_event_filter;
 }
 

@@ -18,6 +18,7 @@
 #endif
 
 #include "IpPacketFilterSet.h"
+#include "MpxMediaInfo.h"
 #include "SdfMethod.h"
 #include "ProtocolDescription.h"
 #include "MediaType.h"
@@ -332,6 +333,162 @@ DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_descript
  * @return @a application_flow_description.
  */
 DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_set_media_transport_parameters_move(data_collection_model_application_flow_description_t *application_flow_description, data_collection_model_protocol_description_t* p_media_transport_parameters);
+
+/** Check if the uplinkMultiplexedMediaInfos field of a ApplicationFlowDescription object is set
+ * \public \memberof data_collection_model_application_flow_description_t
+ *
+ * @param application_flow_description The ApplicationFlowDescription object to examine.
+ *
+ * @return `true` if the optional uplinkMultiplexedMediaInfos field is set.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_application_flow_description_has_uplink_multiplexed_media_infos(const data_collection_model_application_flow_description_t *application_flow_description);
+
+
+/** Get the value of the uplinkMultiplexedMediaInfos field of a ApplicationFlowDescription object
+ * \public \memberof data_collection_model_application_flow_description_t
+ *
+ * @param application_flow_description The ApplicationFlowDescription object to examine.
+ *
+ * @return the value current set for the uplinkMultiplexedMediaInfos field.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_application_flow_description_get_uplink_multiplexed_media_infos(const data_collection_model_application_flow_description_t *application_flow_description);
+
+/** Set the value of the uplinkMultiplexedMediaInfos field in a ApplicationFlowDescription object
+ * \public \memberof data_collection_model_application_flow_description_t
+ *
+ * @param application_flow_description The ApplicationFlowDescription object to set the field in.
+ * @param p_uplink_multiplexed_media_infos The value to copy into the ApplicationFlowDescription object.
+ *
+ * @return @a application_flow_description.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_set_uplink_multiplexed_media_infos(data_collection_model_application_flow_description_t *application_flow_description, const ogs_list_t* p_uplink_multiplexed_media_infos);
+
+/** Move a value to the uplinkMultiplexedMediaInfos field in a ApplicationFlowDescription object
+ * \public \memberof data_collection_model_application_flow_description_t
+ *
+ * @param application_flow_description The ApplicationFlowDescription object to set the field in.
+ * @param p_uplink_multiplexed_media_infos The value to move into the ApplicationFlowDescription object.
+ *
+ * @return @a application_flow_description.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_set_uplink_multiplexed_media_infos_move(data_collection_model_application_flow_description_t *application_flow_description, ogs_list_t* p_uplink_multiplexed_media_infos);
+
+/** Add a new item to the uplinkMultiplexedMediaInfos array in a ApplicationFlowDescription object
+ * \public \memberof data_collection_model_application_flow_description_t
+ *
+ * @param application_flow_description The ApplicationFlowDescription object to add the array item to.
+ * @param uplink_multiplexed_media_infos The value to add.
+ *
+ * @return @a application_flow_description.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_add_uplink_multiplexed_media_infos(data_collection_model_application_flow_description_t *application_flow_description, data_collection_model_mpx_media_info_t* uplink_multiplexed_media_infos);
+
+/** Remove an item from the uplinkMultiplexedMediaInfos array in a ApplicationFlowDescription object
+ * \public \memberof data_collection_model_application_flow_description_t
+ *
+ * @param application_flow_description The ApplicationFlowDescription object to remove the array value from.
+ * @param uplink_multiplexed_media_infos The value to remove.
+ *
+ * @return @a application_flow_description.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_remove_uplink_multiplexed_media_infos(data_collection_model_application_flow_description_t *application_flow_description, const data_collection_model_mpx_media_info_t* uplink_multiplexed_media_infos);
+
+/** Get an item from the uplinkMultiplexedMediaInfos array in a ApplicationFlowDescription object
+ * \public \memberof data_collection_model_application_flow_description_t
+ *
+ * @param application_flow_description The ApplicationFlowDescription object to examine.
+ * @param idx The index of the value to retrieve.
+ *
+ * @return The value found at the @a idx entry.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_mpx_media_info_t* data_collection_model_application_flow_description_get_entry_uplink_multiplexed_media_infos(const data_collection_model_application_flow_description_t *application_flow_description, size_t idx);
+
+/** Remove all entries from the uplinkMultiplexedMediaInfos array in a ApplicationFlowDescription object
+ * \public \memberof data_collection_model_application_flow_description_t
+ *
+ * @param application_flow_description The ApplicationFlowDescription object to empty uplinkMultiplexedMediaInfos for.
+ *
+ * @return @a application_flow_description
+ */ 
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_clear_uplink_multiplexed_media_infos(data_collection_model_application_flow_description_t *application_flow_description);
+
+/** Check if the downlinkMultiplexedMediaInfos field of a ApplicationFlowDescription object is set
+ * \public \memberof data_collection_model_application_flow_description_t
+ *
+ * @param application_flow_description The ApplicationFlowDescription object to examine.
+ *
+ * @return `true` if the optional downlinkMultiplexedMediaInfos field is set.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_application_flow_description_has_downlink_multiplexed_media_infos(const data_collection_model_application_flow_description_t *application_flow_description);
+
+
+/** Get the value of the downlinkMultiplexedMediaInfos field of a ApplicationFlowDescription object
+ * \public \memberof data_collection_model_application_flow_description_t
+ *
+ * @param application_flow_description The ApplicationFlowDescription object to examine.
+ *
+ * @return the value current set for the downlinkMultiplexedMediaInfos field.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_application_flow_description_get_downlink_multiplexed_media_infos(const data_collection_model_application_flow_description_t *application_flow_description);
+
+/** Set the value of the downlinkMultiplexedMediaInfos field in a ApplicationFlowDescription object
+ * \public \memberof data_collection_model_application_flow_description_t
+ *
+ * @param application_flow_description The ApplicationFlowDescription object to set the field in.
+ * @param p_downlink_multiplexed_media_infos The value to copy into the ApplicationFlowDescription object.
+ *
+ * @return @a application_flow_description.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_set_downlink_multiplexed_media_infos(data_collection_model_application_flow_description_t *application_flow_description, const ogs_list_t* p_downlink_multiplexed_media_infos);
+
+/** Move a value to the downlinkMultiplexedMediaInfos field in a ApplicationFlowDescription object
+ * \public \memberof data_collection_model_application_flow_description_t
+ *
+ * @param application_flow_description The ApplicationFlowDescription object to set the field in.
+ * @param p_downlink_multiplexed_media_infos The value to move into the ApplicationFlowDescription object.
+ *
+ * @return @a application_flow_description.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_set_downlink_multiplexed_media_infos_move(data_collection_model_application_flow_description_t *application_flow_description, ogs_list_t* p_downlink_multiplexed_media_infos);
+
+/** Add a new item to the downlinkMultiplexedMediaInfos array in a ApplicationFlowDescription object
+ * \public \memberof data_collection_model_application_flow_description_t
+ *
+ * @param application_flow_description The ApplicationFlowDescription object to add the array item to.
+ * @param downlink_multiplexed_media_infos The value to add.
+ *
+ * @return @a application_flow_description.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_add_downlink_multiplexed_media_infos(data_collection_model_application_flow_description_t *application_flow_description, data_collection_model_mpx_media_info_t* downlink_multiplexed_media_infos);
+
+/** Remove an item from the downlinkMultiplexedMediaInfos array in a ApplicationFlowDescription object
+ * \public \memberof data_collection_model_application_flow_description_t
+ *
+ * @param application_flow_description The ApplicationFlowDescription object to remove the array value from.
+ * @param downlink_multiplexed_media_infos The value to remove.
+ *
+ * @return @a application_flow_description.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_remove_downlink_multiplexed_media_infos(data_collection_model_application_flow_description_t *application_flow_description, const data_collection_model_mpx_media_info_t* downlink_multiplexed_media_infos);
+
+/** Get an item from the downlinkMultiplexedMediaInfos array in a ApplicationFlowDescription object
+ * \public \memberof data_collection_model_application_flow_description_t
+ *
+ * @param application_flow_description The ApplicationFlowDescription object to examine.
+ * @param idx The index of the value to retrieve.
+ *
+ * @return The value found at the @a idx entry.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_mpx_media_info_t* data_collection_model_application_flow_description_get_entry_downlink_multiplexed_media_infos(const data_collection_model_application_flow_description_t *application_flow_description, size_t idx);
+
+/** Remove all entries from the downlinkMultiplexedMediaInfos array in a ApplicationFlowDescription object
+ * \public \memberof data_collection_model_application_flow_description_t
+ *
+ * @param application_flow_description The ApplicationFlowDescription object to empty downlinkMultiplexedMediaInfos for.
+ *
+ * @return @a application_flow_description
+ */ 
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_application_flow_description_t *data_collection_model_application_flow_description_clear_downlink_multiplexed_media_infos(data_collection_model_application_flow_description_t *application_flow_description);
 
 /** lnode helper for generating ogs_list_t nodes's of type ApplicationFlowDescription
  * \public \memberof data_collection_model_application_flow_description_t

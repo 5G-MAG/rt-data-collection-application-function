@@ -31,7 +31,7 @@ lib_source_dir=`realpath "$scriptdir/../lib/data-collection-service-provider"`
 lib_public_inc_dir="$lib_source_dir/include/data-collection-sp"
 
 # Command line option defaults
-default_branch='REL-18'
+default_branch='REL-19'
 default_apis="TS26532_Ndcaf_DataReportingProvisioning TS26532_Ndcaf_DataReporting TS29517_Naf_EventExposure"
 default_cache_dir="${MESON_BUILD_ROOT:+$MESON_BUILD_ROOT/$MESON_SUBDIR/openapi-generator-cache}"
 

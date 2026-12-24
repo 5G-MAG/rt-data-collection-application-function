@@ -1,5 +1,5 @@
 ############### Builder image (not for distribution) ##################
-FROM ubuntu:24.04 AS building
+FROM ubuntu:26.04 AS building
 
 # Add OS dependencies and install Python packages
 RUN apt-get update && \
@@ -23,11 +23,11 @@ RUN DESTDIR=/install meson install -C build
 RUN rm -f /install/usr/bin/open5gs-[a-ce-z]*
 
 ################# Build runtime image from binaries in building #############
-FROM ubuntu:24.04 AS runtime
+FROM ubuntu:26.04 AS runtime
 
 # Install runtime dependencies
 RUN apt update && \
-    apt -y install libsctp1 libgnutls30t64 libgcrypt20 libssl3t64 libidn12 libmongoc-1.0-0t64 libbson-1.0-0t64 libyaml-0-2 libnghttp2-14 libmicrohttpd12t64 libcurl3t64-gnutls libtins4.5 libtalloc2 libpcre2-16-0 python3
+    apt -y install libsctp1 libgnutls30t64 libgcrypt20 libssl3t64 libidn12 libmongoc2-2 libbson2-2 libyaml-0-2 libnghttp2-14 libmicrohttpd12t64 libcurl3t64-gnutls libtins4.5 libtalloc2 libpcre2-16-0 python3
 
 # Copy built files from the builder stage
 COPY --from=building /install/ /

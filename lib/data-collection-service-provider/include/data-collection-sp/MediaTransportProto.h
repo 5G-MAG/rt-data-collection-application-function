@@ -43,6 +43,7 @@ typedef enum {
     DCM_MEDIA_TRANSPORT_PROTO_NO_VAL, /**< No value */
     DCM_MEDIA_TRANSPORT_PROTO_VAL_RTP, /**< RTP */
     DCM_MEDIA_TRANSPORT_PROTO_VAL_SRTP, /**< SRTP */
+    DCM_MEDIA_TRANSPORT_PROTO_VAL_MOQT, /**< MOQT */
     DCM_MEDIA_TRANSPORT_PROTO_OTHER  /**< Custom value (future expansion) */
 } data_collection_model_media_transport_proto_e;
 

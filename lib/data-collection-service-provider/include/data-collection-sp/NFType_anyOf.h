@@ -103,7 +103,10 @@ typedef enum {
     DCM_NF_TYPE_ANY_OF_VAL_MRFP, /**< MRFP */
     DCM_NF_TYPE_ANY_OF_VAL_MF, /**< MF */
     DCM_NF_TYPE_ANY_OF_VAL_SLPKMF, /**< SLPKMF */
-    DCM_NF_TYPE_ANY_OF_VAL_RH /**< RH */
+    DCM_NF_TYPE_ANY_OF_VAL_RH, /**< RH */
+    DCM_NF_TYPE_ANY_OF_VAL_EIF, /**< EIF */
+    DCM_NF_TYPE_ANY_OF_VAL_AIOTF, /**< AIOTF */
+    DCM_NF_TYPE_ANY_OF_VAL_ADM /**< ADM */
 } data_collection_model_nf_type_any_of_e;
 
 

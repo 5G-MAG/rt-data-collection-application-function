@@ -46,9 +46,15 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notif
 
 
 
+
+
+
 )
 {
     return reinterpret_cast<data_collection_model_af_event_notification_t*>(new std::shared_ptr<AfEventNotification>(new AfEventNotification(
+
+
+
 
 
 
@@ -3863,6 +3869,555 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notif
     if (!obj) return NULL;
 
     obj->clearDatVolTransTimeInfos();
+    return obj_af_event_notification;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_af_event_notification_has_app_active_time_infos(const data_collection_model_af_event_notification_t *obj_af_event_notification)
+{
+    if (!obj_af_event_notification) return false;
+
+    const std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<const std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return false;
+
+    return obj->getAppActiveTimeInfos().has_value();
+}
+
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_af_event_notification_get_app_active_time_infos(const data_collection_model_af_event_notification_t *obj_af_event_notification)
+{
+    if (!obj_af_event_notification) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    const std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<const std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    typedef typename AfEventNotification::AppActiveTimeInfosType ResultFromType;
+    const ResultFromType &result_from = obj->getAppActiveTimeInfos();
+    ogs_list_t *result = reinterpret_cast<ogs_list_t*>(result_from.has_value()?ogs_calloc(1, sizeof(*result)):nullptr);
+    if (result_from.has_value()) {
+
+    typedef typename ResultFromType::value_type::value_type ItemType;
+    for (const ItemType &item : result_from.value()) {
+        data_collection_lnode_t *node = nullptr;
+        data_collection_model_app_active_time_info_t *item_obj = reinterpret_cast<data_collection_model_app_active_time_info_t*>(item.has_value()?new std::shared_ptr<AppActiveTimeInfo >(item.value()):nullptr);
+        if (item_obj) {
+    	node = data_collection_model_app_active_time_info_make_lnode(item_obj);
+        }
+        
+        if (node) ogs_list_add(result, node);
+    }}
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_set_app_active_time_infos(data_collection_model_af_event_notification_t *obj_af_event_notification, const ogs_list_t* p_app_active_time_infos)
+{
+    if (!obj_af_event_notification) return NULL;
+
+    std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_app_active_time_infos;
+    typedef typename AfEventNotification::AppActiveTimeInfosType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setAppActiveTimeInfos(value)) return NULL;
+
+    return obj_af_event_notification;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_set_app_active_time_infos_move(data_collection_model_af_event_notification_t *obj_af_event_notification, ogs_list_t* p_app_active_time_infos)
+{
+    if (!obj_af_event_notification) return NULL;
+
+    std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_app_active_time_infos;
+    typedef typename AfEventNotification::AppActiveTimeInfosType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setAppActiveTimeInfos(std::move(value))) return NULL;
+    data_collection_list_free
+(p_app_active_time_infos);
+
+    return obj_af_event_notification;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_add_app_active_time_infos(data_collection_model_af_event_notification_t *obj_af_event_notification, data_collection_model_app_active_time_info_t* p_app_active_time_infos)
+{
+    if (!obj_af_event_notification) return NULL;
+
+    std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return NULL;
+
+    typedef typename AfEventNotification::AppActiveTimeInfosType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    const auto &value_from = p_app_active_time_infos;
+
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    data_collection_model_app_active_time_info_free
+(p_app_active_time_infos);
+    if (value) obj->addAppActiveTimeInfos(value.value());
+    return obj_af_event_notification;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_remove_app_active_time_infos(data_collection_model_af_event_notification_t *obj_af_event_notification, const data_collection_model_app_active_time_info_t* p_app_active_time_infos)
+{
+    if (!obj_af_event_notification) return NULL;
+
+    std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return NULL;
+
+    typedef typename AfEventNotification::AppActiveTimeInfosType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    auto &value_from = p_app_active_time_infos;
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    obj->removeAppActiveTimeInfos(value);
+    return obj_af_event_notification;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_app_active_time_info_t* data_collection_model_af_event_notification_get_entry_app_active_time_infos(const data_collection_model_af_event_notification_t *obj_af_event_notification, size_t idx)
+{
+    if (!obj_af_event_notification) {
+        const data_collection_model_app_active_time_info_t *result = NULL;
+
+        return result;
+    }
+
+    const std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<const std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) {
+        const data_collection_model_app_active_time_info_t *result = NULL;
+
+        return result;
+    }
+
+    const AfEventNotification::AppActiveTimeInfosType &container = obj->getAppActiveTimeInfos();
+    if (!container.has_value()) {
+        const data_collection_model_app_active_time_info_t *result = NULL;
+
+        return result;
+    }
+
+    auto itr = container.value().cbegin();
+    while (idx > 0 && itr != container.value().cend()) {
+        ++itr;
+        --idx;
+    }
+    if (itr == container.value().cend()) {
+        const data_collection_model_app_active_time_info_t *result = NULL;
+
+        return result;
+    }
+    typedef typename AfEventNotification::AppActiveTimeInfosItemType ResultFromType;
+    const ResultFromType &result_from = *itr;
+    const data_collection_model_app_active_time_info_t *result = reinterpret_cast<const data_collection_model_app_active_time_info_t*>(result_from.has_value()?&result_from.value():nullptr);
+
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_clear_app_active_time_infos(data_collection_model_af_event_notification_t *obj_af_event_notification)
+{
+    if (!obj_af_event_notification) return NULL;
+
+    std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return NULL;
+
+    obj->clearAppActiveTimeInfos();
+    return obj_af_event_notification;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_af_event_notification_has_sig_infos(const data_collection_model_af_event_notification_t *obj_af_event_notification)
+{
+    if (!obj_af_event_notification) return false;
+
+    const std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<const std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return false;
+
+    return obj->getSigInfos().has_value();
+}
+
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_af_event_notification_get_sig_infos(const data_collection_model_af_event_notification_t *obj_af_event_notification)
+{
+    if (!obj_af_event_notification) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    const std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<const std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    typedef typename AfEventNotification::SigInfosType ResultFromType;
+    const ResultFromType &result_from = obj->getSigInfos();
+    ogs_list_t *result = reinterpret_cast<ogs_list_t*>(result_from.has_value()?ogs_calloc(1, sizeof(*result)):nullptr);
+    if (result_from.has_value()) {
+
+    typedef typename ResultFromType::value_type::value_type ItemType;
+    for (const ItemType &item : result_from.value()) {
+        data_collection_lnode_t *node = nullptr;
+        data_collection_model_nf_signalling_info_t *item_obj = reinterpret_cast<data_collection_model_nf_signalling_info_t*>(item.has_value()?new std::shared_ptr<NfSignallingInfo >(item.value()):nullptr);
+        if (item_obj) {
+    	node = data_collection_model_nf_signalling_info_make_lnode(item_obj);
+        }
+        
+        if (node) ogs_list_add(result, node);
+    }}
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_set_sig_infos(data_collection_model_af_event_notification_t *obj_af_event_notification, const ogs_list_t* p_sig_infos)
+{
+    if (!obj_af_event_notification) return NULL;
+
+    std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_sig_infos;
+    typedef typename AfEventNotification::SigInfosType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setSigInfos(value)) return NULL;
+
+    return obj_af_event_notification;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_set_sig_infos_move(data_collection_model_af_event_notification_t *obj_af_event_notification, ogs_list_t* p_sig_infos)
+{
+    if (!obj_af_event_notification) return NULL;
+
+    std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_sig_infos;
+    typedef typename AfEventNotification::SigInfosType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setSigInfos(std::move(value))) return NULL;
+    data_collection_list_free
+(p_sig_infos);
+
+    return obj_af_event_notification;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_add_sig_infos(data_collection_model_af_event_notification_t *obj_af_event_notification, data_collection_model_nf_signalling_info_t* p_sig_infos)
+{
+    if (!obj_af_event_notification) return NULL;
+
+    std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return NULL;
+
+    typedef typename AfEventNotification::SigInfosType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    const auto &value_from = p_sig_infos;
+
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    data_collection_model_nf_signalling_info_free
+(p_sig_infos);
+    if (value) obj->addSigInfos(value.value());
+    return obj_af_event_notification;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_remove_sig_infos(data_collection_model_af_event_notification_t *obj_af_event_notification, const data_collection_model_nf_signalling_info_t* p_sig_infos)
+{
+    if (!obj_af_event_notification) return NULL;
+
+    std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return NULL;
+
+    typedef typename AfEventNotification::SigInfosType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    auto &value_from = p_sig_infos;
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    obj->removeSigInfos(value);
+    return obj_af_event_notification;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_nf_signalling_info_t* data_collection_model_af_event_notification_get_entry_sig_infos(const data_collection_model_af_event_notification_t *obj_af_event_notification, size_t idx)
+{
+    if (!obj_af_event_notification) {
+        const data_collection_model_nf_signalling_info_t *result = NULL;
+
+        return result;
+    }
+
+    const std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<const std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) {
+        const data_collection_model_nf_signalling_info_t *result = NULL;
+
+        return result;
+    }
+
+    const AfEventNotification::SigInfosType &container = obj->getSigInfos();
+    if (!container.has_value()) {
+        const data_collection_model_nf_signalling_info_t *result = NULL;
+
+        return result;
+    }
+
+    auto itr = container.value().cbegin();
+    while (idx > 0 && itr != container.value().cend()) {
+        ++itr;
+        --idx;
+    }
+    if (itr == container.value().cend()) {
+        const data_collection_model_nf_signalling_info_t *result = NULL;
+
+        return result;
+    }
+    typedef typename AfEventNotification::SigInfosItemType ResultFromType;
+    const ResultFromType &result_from = *itr;
+    const data_collection_model_nf_signalling_info_t *result = reinterpret_cast<const data_collection_model_nf_signalling_info_t*>(result_from.has_value()?&result_from.value():nullptr);
+
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_clear_sig_infos(data_collection_model_af_event_notification_t *obj_af_event_notification)
+{
+    if (!obj_af_event_notification) return NULL;
+
+    std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return NULL;
+
+    obj->clearSigInfos();
+    return obj_af_event_notification;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_af_event_notification_has_ue_altitude_infos(const data_collection_model_af_event_notification_t *obj_af_event_notification)
+{
+    if (!obj_af_event_notification) return false;
+
+    const std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<const std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return false;
+
+    return obj->getUeAltitudeInfos().has_value();
+}
+
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_af_event_notification_get_ue_altitude_infos(const data_collection_model_af_event_notification_t *obj_af_event_notification)
+{
+    if (!obj_af_event_notification) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    const std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<const std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    typedef typename AfEventNotification::UeAltitudeInfosType ResultFromType;
+    const ResultFromType &result_from = obj->getUeAltitudeInfos();
+    ogs_list_t *result = reinterpret_cast<ogs_list_t*>(result_from.has_value()?ogs_calloc(1, sizeof(*result)):nullptr);
+    if (result_from.has_value()) {
+
+    typedef typename ResultFromType::value_type::value_type ItemType;
+    for (const ItemType &item : result_from.value()) {
+        data_collection_lnode_t *node = nullptr;
+        data_collection_model_ue_altitude_info_t *item_obj = reinterpret_cast<data_collection_model_ue_altitude_info_t*>(item.has_value()?new std::shared_ptr<UeAltitudeInfo >(item.value()):nullptr);
+        if (item_obj) {
+    	node = data_collection_model_ue_altitude_info_make_lnode(item_obj);
+        }
+        
+        if (node) ogs_list_add(result, node);
+    }}
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_set_ue_altitude_infos(data_collection_model_af_event_notification_t *obj_af_event_notification, const ogs_list_t* p_ue_altitude_infos)
+{
+    if (!obj_af_event_notification) return NULL;
+
+    std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_ue_altitude_infos;
+    typedef typename AfEventNotification::UeAltitudeInfosType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setUeAltitudeInfos(value)) return NULL;
+
+    return obj_af_event_notification;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_set_ue_altitude_infos_move(data_collection_model_af_event_notification_t *obj_af_event_notification, ogs_list_t* p_ue_altitude_infos)
+{
+    if (!obj_af_event_notification) return NULL;
+
+    std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_ue_altitude_infos;
+    typedef typename AfEventNotification::UeAltitudeInfosType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setUeAltitudeInfos(std::move(value))) return NULL;
+    data_collection_list_free
+(p_ue_altitude_infos);
+
+    return obj_af_event_notification;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_add_ue_altitude_infos(data_collection_model_af_event_notification_t *obj_af_event_notification, data_collection_model_ue_altitude_info_t* p_ue_altitude_infos)
+{
+    if (!obj_af_event_notification) return NULL;
+
+    std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return NULL;
+
+    typedef typename AfEventNotification::UeAltitudeInfosType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    const auto &value_from = p_ue_altitude_infos;
+
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    data_collection_model_ue_altitude_info_free
+(p_ue_altitude_infos);
+    if (value) obj->addUeAltitudeInfos(value.value());
+    return obj_af_event_notification;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_remove_ue_altitude_infos(data_collection_model_af_event_notification_t *obj_af_event_notification, const data_collection_model_ue_altitude_info_t* p_ue_altitude_infos)
+{
+    if (!obj_af_event_notification) return NULL;
+
+    std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return NULL;
+
+    typedef typename AfEventNotification::UeAltitudeInfosType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    auto &value_from = p_ue_altitude_infos;
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    obj->removeUeAltitudeInfos(value);
+    return obj_af_event_notification;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_ue_altitude_info_t* data_collection_model_af_event_notification_get_entry_ue_altitude_infos(const data_collection_model_af_event_notification_t *obj_af_event_notification, size_t idx)
+{
+    if (!obj_af_event_notification) {
+        const data_collection_model_ue_altitude_info_t *result = NULL;
+
+        return result;
+    }
+
+    const std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<const std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) {
+        const data_collection_model_ue_altitude_info_t *result = NULL;
+
+        return result;
+    }
+
+    const AfEventNotification::UeAltitudeInfosType &container = obj->getUeAltitudeInfos();
+    if (!container.has_value()) {
+        const data_collection_model_ue_altitude_info_t *result = NULL;
+
+        return result;
+    }
+
+    auto itr = container.value().cbegin();
+    while (idx > 0 && itr != container.value().cend()) {
+        ++itr;
+        --idx;
+    }
+    if (itr == container.value().cend()) {
+        const data_collection_model_ue_altitude_info_t *result = NULL;
+
+        return result;
+    }
+    typedef typename AfEventNotification::UeAltitudeInfosItemType ResultFromType;
+    const ResultFromType &result_from = *itr;
+    const data_collection_model_ue_altitude_info_t *result = reinterpret_cast<const data_collection_model_ue_altitude_info_t*>(result_from.has_value()?&result_from.value():nullptr);
+
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_af_event_notification_t *data_collection_model_af_event_notification_clear_ue_altitude_infos(data_collection_model_af_event_notification_t *obj_af_event_notification)
+{
+    if (!obj_af_event_notification) return NULL;
+
+    std::shared_ptr<AfEventNotification > &obj = *reinterpret_cast<std::shared_ptr<AfEventNotification >*>(obj_af_event_notification);
+    if (!obj) return NULL;
+
+    obj->clearUeAltitudeInfos();
     return obj_af_event_notification;
 }
 

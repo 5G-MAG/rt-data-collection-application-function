@@ -41,7 +41,8 @@ data_collection_model_media_transport_proto_any_of_t;
 typedef enum {
     DCM_MEDIA_TRANSPORT_PROTO_ANY_OF_NO_VAL, /**< No value */
     DCM_MEDIA_TRANSPORT_PROTO_ANY_OF_VAL_RTP, /**< RTP */
-    DCM_MEDIA_TRANSPORT_PROTO_ANY_OF_VAL_SRTP /**< SRTP */
+    DCM_MEDIA_TRANSPORT_PROTO_ANY_OF_VAL_SRTP, /**< SRTP */
+    DCM_MEDIA_TRANSPORT_PROTO_ANY_OF_VAL_MOQT /**< MOQT */
 } data_collection_model_media_transport_proto_any_of_e;
 
 

@@ -105,6 +105,9 @@ typedef enum {
     DCM_NF_TYPE_VAL_MF, /**< MF */
     DCM_NF_TYPE_VAL_SLPKMF, /**< SLPKMF */
     DCM_NF_TYPE_VAL_RH, /**< RH */
+    DCM_NF_TYPE_VAL_EIF, /**< EIF */
+    DCM_NF_TYPE_VAL_AIOTF, /**< AIOTF */
+    DCM_NF_TYPE_VAL_ADM, /**< ADM */
     DCM_NF_TYPE_OTHER  /**< Custom value (future expansion) */
 } data_collection_model_nf_type_e;
 

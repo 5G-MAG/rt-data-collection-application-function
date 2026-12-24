@@ -27,9 +27,13 @@ using namespace reftools::data_collection_sp;
 extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_create(
 
 
+
+
 )
 {
     return reinterpret_cast<data_collection_model_protocol_description_t*>(new std::shared_ptr<ProtocolDescription>(new ProtocolDescription(
+
+
 
 
 )));
@@ -305,6 +309,189 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_descr
     return obj_protocol_description;
 }
 
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_protocol_description_has_add_rtp_header_ext_info(const data_collection_model_protocol_description_t *obj_protocol_description)
+{
+    if (!obj_protocol_description) return false;
+
+    const std::shared_ptr<ProtocolDescription > &obj = *reinterpret_cast<const std::shared_ptr<ProtocolDescription >*>(obj_protocol_description);
+    if (!obj) return false;
+
+    return obj->getAddRtpHeaderExtInfo().has_value();
+}
+
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_protocol_description_get_add_rtp_header_ext_info(const data_collection_model_protocol_description_t *obj_protocol_description)
+{
+    if (!obj_protocol_description) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    const std::shared_ptr<ProtocolDescription > &obj = *reinterpret_cast<const std::shared_ptr<ProtocolDescription >*>(obj_protocol_description);
+    if (!obj) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    typedef typename ProtocolDescription::AddRtpHeaderExtInfoType ResultFromType;
+    const ResultFromType &result_from = obj->getAddRtpHeaderExtInfo();
+    ogs_list_t *result = reinterpret_cast<ogs_list_t*>(result_from.has_value()?ogs_calloc(1, sizeof(*result)):nullptr);
+    if (result_from.has_value()) {
+
+    typedef typename ResultFromType::value_type::value_type ItemType;
+    for (const ItemType &item : result_from.value()) {
+        data_collection_lnode_t *node = nullptr;
+        data_collection_model_rtp_header_ext_info_t *item_obj = reinterpret_cast<data_collection_model_rtp_header_ext_info_t*>(item.has_value()?new std::shared_ptr<RtpHeaderExtInfo >(item.value()):nullptr);
+        if (item_obj) {
+    	node = data_collection_model_rtp_header_ext_info_make_lnode(item_obj);
+        }
+        
+        if (node) ogs_list_add(result, node);
+    }}
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_set_add_rtp_header_ext_info(data_collection_model_protocol_description_t *obj_protocol_description, const ogs_list_t* p_add_rtp_header_ext_info)
+{
+    if (!obj_protocol_description) return NULL;
+
+    std::shared_ptr<ProtocolDescription > &obj = *reinterpret_cast<std::shared_ptr<ProtocolDescription >*>(obj_protocol_description);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_add_rtp_header_ext_info;
+    typedef typename ProtocolDescription::AddRtpHeaderExtInfoType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setAddRtpHeaderExtInfo(value)) return NULL;
+
+    return obj_protocol_description;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_set_add_rtp_header_ext_info_move(data_collection_model_protocol_description_t *obj_protocol_description, ogs_list_t* p_add_rtp_header_ext_info)
+{
+    if (!obj_protocol_description) return NULL;
+
+    std::shared_ptr<ProtocolDescription > &obj = *reinterpret_cast<std::shared_ptr<ProtocolDescription >*>(obj_protocol_description);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_add_rtp_header_ext_info;
+    typedef typename ProtocolDescription::AddRtpHeaderExtInfoType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setAddRtpHeaderExtInfo(std::move(value))) return NULL;
+    data_collection_list_free
+(p_add_rtp_header_ext_info);
+
+    return obj_protocol_description;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_add_add_rtp_header_ext_info(data_collection_model_protocol_description_t *obj_protocol_description, data_collection_model_rtp_header_ext_info_t* p_add_rtp_header_ext_info)
+{
+    if (!obj_protocol_description) return NULL;
+
+    std::shared_ptr<ProtocolDescription > &obj = *reinterpret_cast<std::shared_ptr<ProtocolDescription >*>(obj_protocol_description);
+    if (!obj) return NULL;
+
+    typedef typename ProtocolDescription::AddRtpHeaderExtInfoType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    const auto &value_from = p_add_rtp_header_ext_info;
+
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    data_collection_model_rtp_header_ext_info_free
+(p_add_rtp_header_ext_info);
+    if (value) obj->addAddRtpHeaderExtInfo(value.value());
+    return obj_protocol_description;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_remove_add_rtp_header_ext_info(data_collection_model_protocol_description_t *obj_protocol_description, const data_collection_model_rtp_header_ext_info_t* p_add_rtp_header_ext_info)
+{
+    if (!obj_protocol_description) return NULL;
+
+    std::shared_ptr<ProtocolDescription > &obj = *reinterpret_cast<std::shared_ptr<ProtocolDescription >*>(obj_protocol_description);
+    if (!obj) return NULL;
+
+    typedef typename ProtocolDescription::AddRtpHeaderExtInfoType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    auto &value_from = p_add_rtp_header_ext_info;
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    obj->removeAddRtpHeaderExtInfo(value);
+    return obj_protocol_description;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_rtp_header_ext_info_t* data_collection_model_protocol_description_get_entry_add_rtp_header_ext_info(const data_collection_model_protocol_description_t *obj_protocol_description, size_t idx)
+{
+    if (!obj_protocol_description) {
+        const data_collection_model_rtp_header_ext_info_t *result = NULL;
+
+        return result;
+    }
+
+    const std::shared_ptr<ProtocolDescription > &obj = *reinterpret_cast<const std::shared_ptr<ProtocolDescription >*>(obj_protocol_description);
+    if (!obj) {
+        const data_collection_model_rtp_header_ext_info_t *result = NULL;
+
+        return result;
+    }
+
+    const ProtocolDescription::AddRtpHeaderExtInfoType &container = obj->getAddRtpHeaderExtInfo();
+    if (!container.has_value()) {
+        const data_collection_model_rtp_header_ext_info_t *result = NULL;
+
+        return result;
+    }
+
+    auto itr = container.value().cbegin();
+    while (idx > 0 && itr != container.value().cend()) {
+        ++itr;
+        --idx;
+    }
+    if (itr == container.value().cend()) {
+        const data_collection_model_rtp_header_ext_info_t *result = NULL;
+
+        return result;
+    }
+    typedef typename ProtocolDescription::AddRtpHeaderExtInfoItemType ResultFromType;
+    const ResultFromType &result_from = *itr;
+    const data_collection_model_rtp_header_ext_info_t *result = reinterpret_cast<const data_collection_model_rtp_header_ext_info_t*>(result_from.has_value()?&result_from.value():nullptr);
+
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_clear_add_rtp_header_ext_info(data_collection_model_protocol_description_t *obj_protocol_description)
+{
+    if (!obj_protocol_description) return NULL;
+
+    std::shared_ptr<ProtocolDescription > &obj = *reinterpret_cast<std::shared_ptr<ProtocolDescription >*>(obj_protocol_description);
+    if (!obj) return NULL;
+
+    obj->clearAddRtpHeaderExtInfo();
+    return obj_protocol_description;
+}
+
 extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_protocol_description_has_rtp_payload_info_list(const data_collection_model_protocol_description_t *obj_protocol_description)
 {
     if (!obj_protocol_description) return false;
@@ -485,6 +672,72 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_descr
     if (!obj) return NULL;
 
     obj->clearRtpPayloadInfoList();
+    return obj_protocol_description;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_protocol_description_has_mri_transfer_info(const data_collection_model_protocol_description_t *obj_protocol_description)
+{
+    if (!obj_protocol_description) return false;
+
+    const std::shared_ptr<ProtocolDescription > &obj = *reinterpret_cast<const std::shared_ptr<ProtocolDescription >*>(obj_protocol_description);
+    if (!obj) return false;
+
+    return obj->getMriTransferInfo().has_value();
+}
+
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_mri_transfer_info_t* data_collection_model_protocol_description_get_mri_transfer_info(const data_collection_model_protocol_description_t *obj_protocol_description)
+{
+    if (!obj_protocol_description) {
+        const data_collection_model_mri_transfer_info_t *result = NULL;
+        return result;
+    }
+
+    const std::shared_ptr<ProtocolDescription > &obj = *reinterpret_cast<const std::shared_ptr<ProtocolDescription >*>(obj_protocol_description);
+    if (!obj) {
+        const data_collection_model_mri_transfer_info_t *result = NULL;
+        return result;
+    }
+
+    typedef typename ProtocolDescription::MriTransferInfoType ResultFromType;
+    const ResultFromType &result_from = obj->getMriTransferInfo();
+    const data_collection_model_mri_transfer_info_t *result = reinterpret_cast<const data_collection_model_mri_transfer_info_t*>(result_from.has_value()?&result_from.value():nullptr);
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_set_mri_transfer_info(data_collection_model_protocol_description_t *obj_protocol_description, const data_collection_model_mri_transfer_info_t* p_mri_transfer_info)
+{
+    if (!obj_protocol_description) return NULL;
+
+    std::shared_ptr<ProtocolDescription > &obj = *reinterpret_cast<std::shared_ptr<ProtocolDescription >*>(obj_protocol_description);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_mri_transfer_info;
+    typedef typename ProtocolDescription::MriTransferInfoType ValueType;
+
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    if (!obj->setMriTransferInfo(value)) return NULL;
+
+    return obj_protocol_description;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_protocol_description_t *data_collection_model_protocol_description_set_mri_transfer_info_move(data_collection_model_protocol_description_t *obj_protocol_description, data_collection_model_mri_transfer_info_t* p_mri_transfer_info)
+{
+    if (!obj_protocol_description) return NULL;
+
+    std::shared_ptr<ProtocolDescription > &obj = *reinterpret_cast<std::shared_ptr<ProtocolDescription >*>(obj_protocol_description);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_mri_transfer_info;
+    typedef typename ProtocolDescription::MriTransferInfoType ValueType;
+
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    if (!obj->setMriTransferInfo(std::move(value))) return NULL;
+    data_collection_model_mri_transfer_info_free
+(p_mri_transfer_info);
+
     return obj_protocol_description;
 }
 

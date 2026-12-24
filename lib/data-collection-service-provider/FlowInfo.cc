@@ -27,9 +27,13 @@ using namespace reftools::data_collection_sp;
 extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_create(
 
 
+
+
 )
 {
     return reinterpret_cast<data_collection_model_flow_info_t*>(new std::shared_ptr<FlowInfo>(new FlowInfo(
+
+
 
 
 )));
@@ -470,6 +474,372 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *d
     ogs_free
 (p_tos_tc);
 
+    return obj_flow_info;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_flow_info_has_mpx_media_ul_infos(const data_collection_model_flow_info_t *obj_flow_info)
+{
+    if (!obj_flow_info) return false;
+
+    const std::shared_ptr<FlowInfo > &obj = *reinterpret_cast<const std::shared_ptr<FlowInfo >*>(obj_flow_info);
+    if (!obj) return false;
+
+    return obj->getMpxMediaUlInfos().has_value();
+}
+
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_flow_info_get_mpx_media_ul_infos(const data_collection_model_flow_info_t *obj_flow_info)
+{
+    if (!obj_flow_info) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    const std::shared_ptr<FlowInfo > &obj = *reinterpret_cast<const std::shared_ptr<FlowInfo >*>(obj_flow_info);
+    if (!obj) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    typedef typename FlowInfo::MpxMediaUlInfosType ResultFromType;
+    const ResultFromType &result_from = obj->getMpxMediaUlInfos();
+    ogs_list_t *result = reinterpret_cast<ogs_list_t*>(result_from.has_value()?ogs_calloc(1, sizeof(*result)):nullptr);
+    if (result_from.has_value()) {
+
+    typedef typename ResultFromType::value_type::value_type ItemType;
+    for (const ItemType &item : result_from.value()) {
+        data_collection_lnode_t *node = nullptr;
+        data_collection_model_mpx_media_info_t *item_obj = reinterpret_cast<data_collection_model_mpx_media_info_t*>(item.has_value()?new std::shared_ptr<MpxMediaInfo >(item.value()):nullptr);
+        if (item_obj) {
+    	node = data_collection_model_mpx_media_info_make_lnode(item_obj);
+        }
+        
+        if (node) ogs_list_add(result, node);
+    }}
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_set_mpx_media_ul_infos(data_collection_model_flow_info_t *obj_flow_info, const ogs_list_t* p_mpx_media_ul_infos)
+{
+    if (!obj_flow_info) return NULL;
+
+    std::shared_ptr<FlowInfo > &obj = *reinterpret_cast<std::shared_ptr<FlowInfo >*>(obj_flow_info);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_mpx_media_ul_infos;
+    typedef typename FlowInfo::MpxMediaUlInfosType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setMpxMediaUlInfos(value)) return NULL;
+
+    return obj_flow_info;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_set_mpx_media_ul_infos_move(data_collection_model_flow_info_t *obj_flow_info, ogs_list_t* p_mpx_media_ul_infos)
+{
+    if (!obj_flow_info) return NULL;
+
+    std::shared_ptr<FlowInfo > &obj = *reinterpret_cast<std::shared_ptr<FlowInfo >*>(obj_flow_info);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_mpx_media_ul_infos;
+    typedef typename FlowInfo::MpxMediaUlInfosType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setMpxMediaUlInfos(std::move(value))) return NULL;
+    data_collection_list_free
+(p_mpx_media_ul_infos);
+
+    return obj_flow_info;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_add_mpx_media_ul_infos(data_collection_model_flow_info_t *obj_flow_info, data_collection_model_mpx_media_info_t* p_mpx_media_ul_infos)
+{
+    if (!obj_flow_info) return NULL;
+
+    std::shared_ptr<FlowInfo > &obj = *reinterpret_cast<std::shared_ptr<FlowInfo >*>(obj_flow_info);
+    if (!obj) return NULL;
+
+    typedef typename FlowInfo::MpxMediaUlInfosType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    const auto &value_from = p_mpx_media_ul_infos;
+
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    data_collection_model_mpx_media_info_free
+(p_mpx_media_ul_infos);
+    if (value) obj->addMpxMediaUlInfos(value.value());
+    return obj_flow_info;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_remove_mpx_media_ul_infos(data_collection_model_flow_info_t *obj_flow_info, const data_collection_model_mpx_media_info_t* p_mpx_media_ul_infos)
+{
+    if (!obj_flow_info) return NULL;
+
+    std::shared_ptr<FlowInfo > &obj = *reinterpret_cast<std::shared_ptr<FlowInfo >*>(obj_flow_info);
+    if (!obj) return NULL;
+
+    typedef typename FlowInfo::MpxMediaUlInfosType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    auto &value_from = p_mpx_media_ul_infos;
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    obj->removeMpxMediaUlInfos(value);
+    return obj_flow_info;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_mpx_media_info_t* data_collection_model_flow_info_get_entry_mpx_media_ul_infos(const data_collection_model_flow_info_t *obj_flow_info, size_t idx)
+{
+    if (!obj_flow_info) {
+        const data_collection_model_mpx_media_info_t *result = NULL;
+
+        return result;
+    }
+
+    const std::shared_ptr<FlowInfo > &obj = *reinterpret_cast<const std::shared_ptr<FlowInfo >*>(obj_flow_info);
+    if (!obj) {
+        const data_collection_model_mpx_media_info_t *result = NULL;
+
+        return result;
+    }
+
+    const FlowInfo::MpxMediaUlInfosType &container = obj->getMpxMediaUlInfos();
+    if (!container.has_value()) {
+        const data_collection_model_mpx_media_info_t *result = NULL;
+
+        return result;
+    }
+
+    auto itr = container.value().cbegin();
+    while (idx > 0 && itr != container.value().cend()) {
+        ++itr;
+        --idx;
+    }
+    if (itr == container.value().cend()) {
+        const data_collection_model_mpx_media_info_t *result = NULL;
+
+        return result;
+    }
+    typedef typename FlowInfo::MpxMediaUlInfosItemType ResultFromType;
+    const ResultFromType &result_from = *itr;
+    const data_collection_model_mpx_media_info_t *result = reinterpret_cast<const data_collection_model_mpx_media_info_t*>(result_from.has_value()?&result_from.value():nullptr);
+
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_clear_mpx_media_ul_infos(data_collection_model_flow_info_t *obj_flow_info)
+{
+    if (!obj_flow_info) return NULL;
+
+    std::shared_ptr<FlowInfo > &obj = *reinterpret_cast<std::shared_ptr<FlowInfo >*>(obj_flow_info);
+    if (!obj) return NULL;
+
+    obj->clearMpxMediaUlInfos();
+    return obj_flow_info;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_flow_info_has_mpx_media_dl_infos(const data_collection_model_flow_info_t *obj_flow_info)
+{
+    if (!obj_flow_info) return false;
+
+    const std::shared_ptr<FlowInfo > &obj = *reinterpret_cast<const std::shared_ptr<FlowInfo >*>(obj_flow_info);
+    if (!obj) return false;
+
+    return obj->getMpxMediaDlInfos().has_value();
+}
+
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API ogs_list_t* data_collection_model_flow_info_get_mpx_media_dl_infos(const data_collection_model_flow_info_t *obj_flow_info)
+{
+    if (!obj_flow_info) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    const std::shared_ptr<FlowInfo > &obj = *reinterpret_cast<const std::shared_ptr<FlowInfo >*>(obj_flow_info);
+    if (!obj) {
+        ogs_list_t *result = NULL;
+        return result;
+    }
+
+    typedef typename FlowInfo::MpxMediaDlInfosType ResultFromType;
+    const ResultFromType &result_from = obj->getMpxMediaDlInfos();
+    ogs_list_t *result = reinterpret_cast<ogs_list_t*>(result_from.has_value()?ogs_calloc(1, sizeof(*result)):nullptr);
+    if (result_from.has_value()) {
+
+    typedef typename ResultFromType::value_type::value_type ItemType;
+    for (const ItemType &item : result_from.value()) {
+        data_collection_lnode_t *node = nullptr;
+        data_collection_model_mpx_media_info_t *item_obj = reinterpret_cast<data_collection_model_mpx_media_info_t*>(item.has_value()?new std::shared_ptr<MpxMediaInfo >(item.value()):nullptr);
+        if (item_obj) {
+    	node = data_collection_model_mpx_media_info_make_lnode(item_obj);
+        }
+        
+        if (node) ogs_list_add(result, node);
+    }}
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_set_mpx_media_dl_infos(data_collection_model_flow_info_t *obj_flow_info, const ogs_list_t* p_mpx_media_dl_infos)
+{
+    if (!obj_flow_info) return NULL;
+
+    std::shared_ptr<FlowInfo > &obj = *reinterpret_cast<std::shared_ptr<FlowInfo >*>(obj_flow_info);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_mpx_media_dl_infos;
+    typedef typename FlowInfo::MpxMediaDlInfosType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setMpxMediaDlInfos(value)) return NULL;
+
+    return obj_flow_info;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_set_mpx_media_dl_infos_move(data_collection_model_flow_info_t *obj_flow_info, ogs_list_t* p_mpx_media_dl_infos)
+{
+    if (!obj_flow_info) return NULL;
+
+    std::shared_ptr<FlowInfo > &obj = *reinterpret_cast<std::shared_ptr<FlowInfo >*>(obj_flow_info);
+    if (!obj) return NULL;
+
+    const auto &value_from = p_mpx_media_dl_infos;
+    typedef typename FlowInfo::MpxMediaDlInfosType ValueType;
+
+    ValueType value;
+    if (value_from) {
+        data_collection_lnode_t *lnode;
+        typedef typename ValueType::value_type::value_type ItemType;
+        value = std::move(typename ValueType::value_type());
+        auto &container(value.value());
+        ogs_list_for_each(value_from, lnode) {
+    	container.push_back(ItemType(std::move(*reinterpret_cast<const ItemType::value_type*>(lnode->object))));
+    	
+        }
+    }
+
+    if (!obj->setMpxMediaDlInfos(std::move(value))) return NULL;
+    data_collection_list_free
+(p_mpx_media_dl_infos);
+
+    return obj_flow_info;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_add_mpx_media_dl_infos(data_collection_model_flow_info_t *obj_flow_info, data_collection_model_mpx_media_info_t* p_mpx_media_dl_infos)
+{
+    if (!obj_flow_info) return NULL;
+
+    std::shared_ptr<FlowInfo > &obj = *reinterpret_cast<std::shared_ptr<FlowInfo >*>(obj_flow_info);
+    if (!obj) return NULL;
+
+    typedef typename FlowInfo::MpxMediaDlInfosType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    const auto &value_from = p_mpx_media_dl_infos;
+
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    data_collection_model_mpx_media_info_free
+(p_mpx_media_dl_infos);
+    if (value) obj->addMpxMediaDlInfos(value.value());
+    return obj_flow_info;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_remove_mpx_media_dl_infos(data_collection_model_flow_info_t *obj_flow_info, const data_collection_model_mpx_media_info_t* p_mpx_media_dl_infos)
+{
+    if (!obj_flow_info) return NULL;
+
+    std::shared_ptr<FlowInfo > &obj = *reinterpret_cast<std::shared_ptr<FlowInfo >*>(obj_flow_info);
+    if (!obj) return NULL;
+
+    typedef typename FlowInfo::MpxMediaDlInfosType::value_type ContainerType;
+    typedef typename ContainerType::value_type ValueType;
+    auto &value_from = p_mpx_media_dl_infos;
+    ValueType value(*reinterpret_cast<const ValueType::value_type*>(value_from));
+
+    obj->removeMpxMediaDlInfos(value);
+    return obj_flow_info;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_mpx_media_info_t* data_collection_model_flow_info_get_entry_mpx_media_dl_infos(const data_collection_model_flow_info_t *obj_flow_info, size_t idx)
+{
+    if (!obj_flow_info) {
+        const data_collection_model_mpx_media_info_t *result = NULL;
+
+        return result;
+    }
+
+    const std::shared_ptr<FlowInfo > &obj = *reinterpret_cast<const std::shared_ptr<FlowInfo >*>(obj_flow_info);
+    if (!obj) {
+        const data_collection_model_mpx_media_info_t *result = NULL;
+
+        return result;
+    }
+
+    const FlowInfo::MpxMediaDlInfosType &container = obj->getMpxMediaDlInfos();
+    if (!container.has_value()) {
+        const data_collection_model_mpx_media_info_t *result = NULL;
+
+        return result;
+    }
+
+    auto itr = container.value().cbegin();
+    while (idx > 0 && itr != container.value().cend()) {
+        ++itr;
+        --idx;
+    }
+    if (itr == container.value().cend()) {
+        const data_collection_model_mpx_media_info_t *result = NULL;
+
+        return result;
+    }
+    typedef typename FlowInfo::MpxMediaDlInfosItemType ResultFromType;
+    const ResultFromType &result_from = *itr;
+    const data_collection_model_mpx_media_info_t *result = reinterpret_cast<const data_collection_model_mpx_media_info_t*>(result_from.has_value()?&result_from.value():nullptr);
+
+    return result;
+}
+
+extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_flow_info_t *data_collection_model_flow_info_clear_mpx_media_dl_infos(data_collection_model_flow_info_t *obj_flow_info)
+{
+    if (!obj_flow_info) return NULL;
+
+    std::shared_ptr<FlowInfo > &obj = *reinterpret_cast<std::shared_ptr<FlowInfo >*>(obj_flow_info);
+    if (!obj) return NULL;
+
+    obj->clearMpxMediaDlInfos();
     return obj_flow_info;
 }
 

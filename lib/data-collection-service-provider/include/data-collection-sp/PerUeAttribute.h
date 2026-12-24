@@ -17,6 +17,7 @@
 #error "This file can only be included from data-collection.h"
 #endif
 
+#include "VelocityEstimate.h"
 #include "LocationArea5G.h"
 
 /** \addtogroup dcsp_model
@@ -222,44 +223,44 @@ DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_per_ue_attribute_t *data_
  */
 DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_per_ue_attribute_t *data_collection_model_per_ue_attribute_set_route_move(data_collection_model_per_ue_attribute_t *per_ue_attribute, char* p_route);
 
-/** Check if the avgSpeed field of a PerUeAttribute object is set
+/** Check if the averageSpeed field of a PerUeAttribute object is set
  * \public \memberof data_collection_model_per_ue_attribute_t
  *
  * @param per_ue_attribute The PerUeAttribute object to examine.
  *
- * @return `true` if the optional avgSpeed field is set.
+ * @return `true` if the optional averageSpeed field is set.
  */
-DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_per_ue_attribute_has_avg_speed(const data_collection_model_per_ue_attribute_t *per_ue_attribute);
+DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_per_ue_attribute_has_average_speed(const data_collection_model_per_ue_attribute_t *per_ue_attribute);
 
 
-/** Get the value of the avgSpeed field of a PerUeAttribute object
+/** Get the value of the averageSpeed field of a PerUeAttribute object
  * \public \memberof data_collection_model_per_ue_attribute_t
  *
  * @param per_ue_attribute The PerUeAttribute object to examine.
  *
- * @return the value current set for the avgSpeed field.
+ * @return the value current set for the averageSpeed field.
  */
-DATA_COLLECTION_SVC_PRODUCER_API const char* data_collection_model_per_ue_attribute_get_avg_speed(const data_collection_model_per_ue_attribute_t *per_ue_attribute);
+DATA_COLLECTION_SVC_PRODUCER_API const data_collection_model_velocity_estimate_t* data_collection_model_per_ue_attribute_get_average_speed(const data_collection_model_per_ue_attribute_t *per_ue_attribute);
 
-/** Set the value of the avgSpeed field in a PerUeAttribute object
+/** Set the value of the averageSpeed field in a PerUeAttribute object
  * \public \memberof data_collection_model_per_ue_attribute_t
  *
  * @param per_ue_attribute The PerUeAttribute object to set the field in.
- * @param p_avg_speed The value to copy into the PerUeAttribute object.
+ * @param p_average_speed The value to copy into the PerUeAttribute object.
  *
  * @return @a per_ue_attribute.
  */
-DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_per_ue_attribute_t *data_collection_model_per_ue_attribute_set_avg_speed(data_collection_model_per_ue_attribute_t *per_ue_attribute, const char* p_avg_speed);
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_per_ue_attribute_t *data_collection_model_per_ue_attribute_set_average_speed(data_collection_model_per_ue_attribute_t *per_ue_attribute, const data_collection_model_velocity_estimate_t* p_average_speed);
 
-/** Move a value to the avgSpeed field in a PerUeAttribute object
+/** Move a value to the averageSpeed field in a PerUeAttribute object
  * \public \memberof data_collection_model_per_ue_attribute_t
  *
  * @param per_ue_attribute The PerUeAttribute object to set the field in.
- * @param p_avg_speed The value to move into the PerUeAttribute object.
+ * @param p_average_speed The value to move into the PerUeAttribute object.
  *
  * @return @a per_ue_attribute.
  */
-DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_per_ue_attribute_t *data_collection_model_per_ue_attribute_set_avg_speed_move(data_collection_model_per_ue_attribute_t *per_ue_attribute, char* p_avg_speed);
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_per_ue_attribute_t *data_collection_model_per_ue_attribute_set_average_speed_move(data_collection_model_per_ue_attribute_t *per_ue_attribute, data_collection_model_velocity_estimate_t* p_average_speed);
 
 /** Check if the timeOfArrival field of a PerUeAttribute object is set
  * \public \memberof data_collection_model_per_ue_attribute_t

@@ -222,6 +222,8 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_positioning_me
         return DCM_POSITIONING_METHOD_ANY_OF_VAL_SL_AO_A;
     case PositioningMethod_anyOf::Enum::VAL_SL_RT:
         return DCM_POSITIONING_METHOD_ANY_OF_VAL_SL_RT;
+    case PositioningMethod_anyOf::Enum::VAL_AIML:
+        return DCM_POSITIONING_METHOD_ANY_OF_VAL_AIML;
     default:
         break;
     }
@@ -301,6 +303,9 @@ extern "C" DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_positioni
         return true;
     case DCM_POSITIONING_METHOD_ANY_OF_VAL_SL_RT:
         *obj = PositioningMethod_anyOf::Enum::VAL_SL_RT;
+        return true;
+    case DCM_POSITIONING_METHOD_ANY_OF_VAL_AIML:
+        *obj = PositioningMethod_anyOf::Enum::VAL_AIML;
         return true;
     default:
         break;

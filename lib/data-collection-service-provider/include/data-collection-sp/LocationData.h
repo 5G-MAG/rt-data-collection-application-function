@@ -1440,6 +1440,45 @@ DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_location_data_t *data_col
  */
 DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_location_data_t *data_collection_model_location_data_set_integrity_result_move(data_collection_model_location_data_t *location_data, data_collection_model_integrity_result_t* p_integrity_result);
 
+/** Check if the nrppaPeriodicInd field of a LocationData object is set
+ * \public \memberof data_collection_model_location_data_t
+ *
+ * @param location_data The LocationData object to examine.
+ *
+ * @return `true` if the optional nrppaPeriodicInd field is set.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API bool data_collection_model_location_data_has_nrppa_periodic_ind(const data_collection_model_location_data_t *location_data);
+
+
+/** Get the value of the nrppaPeriodicInd field of a LocationData object
+ * \public \memberof data_collection_model_location_data_t
+ *
+ * @param location_data The LocationData object to examine.
+ *
+ * @return the value current set for the nrppaPeriodicInd field.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API const bool data_collection_model_location_data_is_nrppa_periodic_ind(const data_collection_model_location_data_t *location_data);
+
+/** Set the value of the nrppaPeriodicInd field in a LocationData object
+ * \public \memberof data_collection_model_location_data_t
+ *
+ * @param location_data The LocationData object to set the field in.
+ * @param p_nrppa_periodic_ind The value to copy into the LocationData object.
+ *
+ * @return @a location_data.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_location_data_t *data_collection_model_location_data_set_nrppa_periodic_ind(data_collection_model_location_data_t *location_data, const bool p_nrppa_periodic_ind);
+
+/** Move a value to the nrppaPeriodicInd field in a LocationData object
+ * \public \memberof data_collection_model_location_data_t
+ *
+ * @param location_data The LocationData object to set the field in.
+ * @param p_nrppa_periodic_ind The value to move into the LocationData object.
+ *
+ * @return @a location_data.
+ */
+DATA_COLLECTION_SVC_PRODUCER_API data_collection_model_location_data_t *data_collection_model_location_data_set_nrppa_periodic_ind_move(data_collection_model_location_data_t *location_data, bool p_nrppa_periodic_ind);
+
 /** lnode helper for generating ogs_list_t nodes's of type LocationData
  * \public \memberof data_collection_model_location_data_t
  *
