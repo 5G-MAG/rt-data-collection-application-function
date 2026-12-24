@@ -310,46 +310,30 @@ ogs_list_t *list_clone(const ogs_list_t *to_copy, ogs_lnode_t *(*node_copy_fn)(c
     return new_list;
 }
 
+/* Bring tv_nsec into the range 0 to 999999999. A negative time has a negative tv_sec and a positive tv_nsec. */
 static void __timespec_normalise(struct timespec *ts)
 {
-    bool neg_time = ts->tv_sec < 0;
-    while (ts->tv_nsec > 1000000000) {
+    while (ts->tv_nsec >= 1000000000) {
         ts->tv_nsec -= 1000000000;
-        if (neg_time) {
-            ts->tv_sec--;
-        } else {
-            ts->tv_sec++;
-        }
+        ts->tv_sec++;
     }
     while (ts->tv_nsec < 0) {
         ts->tv_nsec += 1000000000;
-        if (neg_time) {
-            ts->tv_sec++;
-        } else {
-            ts->tv_sec--;
-        }   
+        ts->tv_sec--;
     }
 }
 
 void timespec_add(const struct timespec *a, const struct timespec *b, struct timespec *result /* [not-null, out] */)
 {
     result->tv_sec = a->tv_sec + b->tv_sec;
-    if (b->tv_sec < 0) {
-        result->tv_nsec = a->tv_nsec - b->tv_nsec;
-    } else {
-        result->tv_nsec = a->tv_nsec + b->tv_nsec;
-    }
+    result->tv_nsec = a->tv_nsec + b->tv_nsec;
     __timespec_normalise(result);
 }
 
 void timespec_sub(const struct timespec *a, const struct timespec *b, struct timespec *result /* [not-null, out] */)
 {
     result->tv_sec = a->tv_sec - b->tv_sec;
-    if (b->tv_sec < 0) {
-        result->tv_nsec = a->tv_nsec + b->tv_nsec;
-    } else {
-        result->tv_nsec = a->tv_nsec - b->tv_nsec;
-    }
+    result->tv_nsec = a->tv_nsec - b->tv_nsec;
     __timespec_normalise(result);
 }
 
@@ -357,13 +341,8 @@ int timespec_cmp(const struct timespec *a, const struct timespec *b)
 {
     if (a->tv_sec > b->tv_sec) return 1;
     if (a->tv_sec < b->tv_sec) return -1;
-    if (a->tv_sec < 0) {
-        if (a->tv_nsec > b->tv_nsec) return -1;
-        if (a->tv_nsec < b->tv_nsec) return 1;
-    } else {
-        if (a->tv_nsec > b->tv_nsec) return 1;
-        if (a->tv_nsec < b->tv_nsec) return -1;
-    }
+    if (a->tv_nsec > b->tv_nsec) return 1;
+    if (a->tv_nsec < b->tv_nsec) return -1;
     return 0;
 }
 

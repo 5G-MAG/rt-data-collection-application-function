@@ -207,11 +207,11 @@ static bool __event_subscription_get_notification_window_for_timespec(
 
         data_collection_event_subscription_get_create_time(event_subscription, &subsc_create_time);
         timespec_sub(time, &subsc_create_time, &time_after_create);
-        /* truncate to rep_period boundary */
-        time_after_create.tv_sec = (time_t)(((time_t)(time_after_create.tv_sec/rep_period))*rep_period);
-        if (time_after_create.tv_sec < 0) {
-            time_after_create.tv_sec -= rep_period;
-        }
+        /* round down to rep_period boundary, also for times before the subscription was created */
+        time_t periods = time_after_create.tv_sec / rep_period;
+        if (time_after_create.tv_sec % rep_period < 0) periods--;
+        time_after_create.tv_sec = periods * rep_period;
+        time_after_create.tv_nsec = 0;
         timespec_add(&subsc_create_time, &time_after_create, notification_start);
         notification_end->tv_sec = notification_start->tv_sec + rep_period;
         notification_end->tv_nsec = notification_start->tv_nsec;
