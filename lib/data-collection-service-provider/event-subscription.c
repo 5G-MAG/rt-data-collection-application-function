@@ -570,18 +570,23 @@ static int __client_notify_cb(int status, ogs_sbi_response_t *response, void *da
 static ogs_sbi_client_t *__event_consumer_client_init(const char *notification_uri)
 {
     OpenAPI_uri_scheme_e scheme = OpenAPI_uri_scheme_NULL;
+    char *fqdn = NULL;
+    uint16_t fqdn_port = 0;
     ogs_sockaddr_t *addr = NULL;
+    ogs_sockaddr_t *addr6 = NULL;
     bool rv;
     ogs_sbi_client_t *client;
 
-    rv = ogs_sbi_getaddr_from_uri(&scheme, &addr, (char*)notification_uri /* safe, see ogs_sbi_getaddr_from_uri */);
+    rv = ogs_sbi_getaddr_from_uri(&scheme, &fqdn, &fqdn_port, &addr, &addr6, (char*)notification_uri /* safe, see ogs_sbi_getaddr_from_uri */);
     if (rv == false || scheme == OpenAPI_uri_scheme_NULL) {
         ogs_error("Invalid URL [%s]", notification_uri);
         return NULL;
     }
 
-    client = ogs_sbi_client_add(scheme, addr);
+    client = ogs_sbi_client_add(scheme, fqdn, fqdn_port, addr, addr6);
+    ogs_free(fqdn);
     ogs_freeaddrinfo(addr);
+    ogs_freeaddrinfo(addr6);
 
     return client;
 }

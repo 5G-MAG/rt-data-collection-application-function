@@ -136,7 +136,7 @@ bool _data_report_process_event(ogs_event_t *e)
             int rv = 0;
             ogs_sbi_request_t *request = e->sbi.request;
             ogs_sbi_message_t message;
-            ogs_sbi_stream_t *stream = e->sbi.data;
+            ogs_sbi_stream_t *stream = ogs_sbi_stream_find_by_id(OGS_POINTER_TO_UINT(e->sbi.data));
             ogs_sbi_server_t *server;
             const nf_server_interface_metadata_t *api = NULL;
             static const data_collection_configuration_server_ifc_t server_types[] = {DATA_COLLECTION_SVR_DIRECT_DATA_REPORTING, DATA_COLLECTION_SVR_INDIRECT_DATA_REPORTING, DATA_COLLECTION_SVR_AS_DATA_REPORTING, DATA_COLLECTION_SVR_PROVISIONING};
@@ -144,7 +144,7 @@ bool _data_report_process_event(ogs_event_t *e)
             int i;
 
             ogs_assert(request);
-            ogs_assert(stream);
+            if (!stream) return false;
 
             server = ogs_sbi_server_from_stream(stream);
             ogs_assert(server);

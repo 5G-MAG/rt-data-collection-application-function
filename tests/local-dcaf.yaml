@@ -169,8 +169,12 @@ sbi:
 #
 dcaf:
     sbi:
-      - addr: 127.0.0.32
+      server:
+      - address: 127.0.0.32
         port: 7777
+      client:
+        nrf:
+          - uri: http://127.0.0.10:7777
 
 dataCollection:
     provisioning:
@@ -251,7 +255,8 @@ dataCollection:
 #
 nrf:
     sbi:
-      - addr:
+      server:
+      - address:
           - 127.0.0.10
           - ::1
         port: 7777

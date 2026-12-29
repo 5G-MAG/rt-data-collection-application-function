@@ -56,7 +56,7 @@ typedef struct dcaf_event_s {
     ogs_pkbuf_t *pkbuf;
 
     struct {
-        ogs_sbi_service_type_e service_type;
+        OpenAPI_service_name_e service_name;
         void *data;
         ogs_sbi_request_t *(*build)(dcaf_sess_t *sess, void *data);
     } local;
