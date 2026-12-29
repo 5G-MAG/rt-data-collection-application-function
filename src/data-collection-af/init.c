@@ -74,6 +74,12 @@ int dcaf_initialize()
         return OGS_ERROR;
     }
 
+    rv = ogs_app_parse_local_conf("dcaf");
+    if (rv != OGS_OK) {
+        ogs_debug("ogs_app_parse_local_conf() failed");
+        return rv;
+    }
+
     ogs_sbi_context_init(OpenAPI_nf_type_AF);
 
     dcaf_context_init();

@@ -67,26 +67,26 @@ void dcaf_state_functional(ogs_fsm_t *s, dcaf_event_t *e)
         case OGS_EVENT_SBI_SERVER:
             request = e->h.sbi.request;
             ogs_assert(request);
-            stream = e->h.sbi.data;
-            ogs_assert(stream);
+            stream = ogs_sbi_stream_find_by_id(OGS_POINTER_TO_UINT(e->h.sbi.data));
+            if (!stream) break;
 
             rv = ogs_sbi_parse_header(message, &request->h);
             if (rv != OGS_OK) {
                 ogs_error("ogs_sbi_parse_header() failed");
 		ogs_assert(true == ogs_sbi_server_send_error(
                                 stream, OGS_SBI_HTTP_STATUS_BAD_REQUEST,
-                                message, "cannot parse HTTP message", NULL));
+                                message, "cannot parse HTTP message", NULL, NULL));
                 ogs_sbi_message_free(message);
                 break;
             }
 
             SWITCH(message->h.service.name)
-            CASE(OGS_SBI_SERVICE_NAME_NNRF_NFM)
+            CASE(OpenAPI_service_name_ToString(OpenAPI_service_name_nnrf_nfm))
                 if (strcmp(message->h.api.version, OGS_SBI_API_V1) != 0) {
                     ogs_error("Not supported version [%s]", message->h.api.version);
                     ogs_assert(true == ogs_sbi_server_send_error(
                                 stream, OGS_SBI_HTTP_STATUS_BAD_REQUEST,
-                                message, "Not supported version", NULL));
+                                message, "Not supported version", NULL, NULL));
                     break;
                 }
                 SWITCH(message->h.resource.component[0])
@@ -101,7 +101,7 @@ void dcaf_state_functional(ogs_fsm_t *s, dcaf_event_t *e)
                         ogs_assert(true ==
                                 ogs_sbi_server_send_error(stream,
                                         OGS_SBI_HTTP_STATUS_FORBIDDEN, message,
-                                        "Invalid HTTP method", message->h.method));
+                                        "Invalid HTTP method", message->h.method, NULL));
                     END
                     break;
 
@@ -112,7 +112,7 @@ void dcaf_state_functional(ogs_fsm_t *s, dcaf_event_t *e)
                             ogs_sbi_server_send_error(stream,
                                     OGS_SBI_HTTP_STATUS_BAD_REQUEST, message,
                                     "Invalid resource name",
-                                    message->h.resource.component[0]));
+                                    message->h.resource.component[0], NULL));
                 END
                 break;
 
@@ -121,7 +121,7 @@ void dcaf_state_functional(ogs_fsm_t *s, dcaf_event_t *e)
 	        ogs_assert(true ==
                                 ogs_sbi_server_send_error(stream,
                                         OGS_SBI_HTTP_STATUS_BAD_REQUEST, message,
-                                        "Invalid API name.", message->h.method));
+                                        "Invalid API name.", message->h.method, NULL));
 
             END
             if (message) ogs_sbi_message_free(message);
@@ -142,7 +142,7 @@ void dcaf_state_functional(ogs_fsm_t *s, dcaf_event_t *e)
 
             SWITCH(message->h.service.name)
 
-            CASE(OGS_SBI_SERVICE_NAME_NNRF_NFM)
+            CASE(OpenAPI_service_name_ToString(OpenAPI_service_name_nnrf_nfm))
 
                 SWITCH(message->h.resource.component[0])
                 CASE(OGS_SBI_RESOURCE_NAME_NF_INSTANCES)
@@ -251,10 +251,10 @@ void dcaf_state_functional(ogs_fsm_t *s, dcaf_event_t *e)
                     break;
 
                 case OGS_TIMER_SBI_CLIENT_WAIT:
-                    sbi_xact = e->h.sbi.data;
-                    ogs_assert(sbi_xact);
+                    sbi_xact = ogs_sbi_xact_find_by_id(OGS_POINTER_TO_UINT(e->h.sbi.data));
+                    if (!sbi_xact) break;
 
-                    stream = sbi_xact->assoc_stream;
+                    stream = ogs_sbi_stream_find_by_id(sbi_xact->assoc_stream_id);
 
                     ogs_sbi_xact_remove(sbi_xact);
 
@@ -263,7 +263,7 @@ void dcaf_state_functional(ogs_fsm_t *s, dcaf_event_t *e)
                         ogs_assert(true ==
                                 ogs_sbi_server_send_error(stream,
                                     OGS_SBI_HTTP_STATUS_GATEWAY_TIMEOUT, NULL,
-                                    "Cannot receive SBI message", NULL));
+                                    "Cannot receive SBI message", NULL, NULL));
                     }
                     break;
 

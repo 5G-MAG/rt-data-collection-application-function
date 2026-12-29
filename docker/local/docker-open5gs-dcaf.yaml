@@ -10,7 +10,8 @@
 #
 logger:
   level: info
-  file: /home/ubuntu/af/open5gs/build/log/data-collection.log
+  file:
+    path: /home/ubuntu/af/open5gs/build/log/data-collection.log
 #
 #  o Set OGS_LOG_INFO to all domain level
 #   - If `level` is omitted, the default level is OGS_LOG_INFO)
@@ -170,8 +171,12 @@ sbi:
 #
 dcaf:
     sbi:
-      - addr: 127.0.0.1
+      server:
+      - address: 127.0.0.1
         port: 7777
+      client:
+        nrf:
+          - uri: http://nrf:7777
 
 dataCollection:
     provisioning:
@@ -207,10 +212,6 @@ dataCollection:
     timeouts:
         reportingSession: 40
 
-nrf:
-    sbi:
-      - addr: nrf
-        port: 7777
 
 parameter:
 

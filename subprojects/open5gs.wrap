@@ -1,4 +1,4 @@
 [wrap-git]
 directory = open5gs
 url = https://github.com/5G-MAG/open5gs.git
-revision = bbc-patches
+revision = ce3271d2bbc49d27881d8bc9123975618c1f3c46

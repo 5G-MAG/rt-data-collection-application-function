@@ -299,7 +299,7 @@ int data_collection_parse_config(const data_collection_configuration_t* const co
                             } else if (!strcmp(sbi_key, "dev")) {
                                 dev = ogs_yaml_iter_value(&sbi_iter);
                             } else if (!strcmp(sbi_key, "option")) {
-                                rv = ogs_app_config_parse_sockopt(&sbi_iter, &option);
+                                rv = ogs_app_parse_sockopt_config(&sbi_iter, &option);
                                 if (rv != OGS_OK) {
                                     ogs_debug("ogs_app_config_parse_sockopt() failed");
                                     return rv;
@@ -338,17 +338,17 @@ int data_collection_parse_config(const data_collection_configuration_t* const co
                         ogs_list_init(&list6);
 
                         if (addr) {
-                            if (ogs_app()->parameter.no_ipv4 == 0)
+                            if (ogs_global_conf()->parameter.no_ipv4 == 0)
                                 ogs_socknode_add(&list, AF_INET, addr, NULL);
-                            if (ogs_app()->parameter.no_ipv6 == 0)
+                            if (ogs_global_conf()->parameter.no_ipv6 == 0)
                                 ogs_socknode_add(&list6, AF_INET6, addr, NULL);
                             ogs_freeaddrinfo(addr);
                         }
 
                         if (dev) {
                             rv = ogs_socknode_probe(
-                                    ogs_app()->parameter.no_ipv4 ? NULL : &list,
-                                    ogs_app()->parameter.no_ipv6 ? NULL : &list6,
+                                    ogs_global_conf()->parameter.no_ipv4 ? NULL : &list,
+                                    ogs_global_conf()->parameter.no_ipv6 ? NULL : &list6,
                                     dev, port, NULL);
                             ogs_assert(rv == OGS_OK);
                         }
@@ -381,11 +381,11 @@ int data_collection_parse_config(const data_collection_configuration_t* const co
                             }
                             if(!matches) {
                                 server = ogs_sbi_server_add(
-                                        node->addr, is_option ? &option : NULL);
+                                        NULL, ogs_sbi_self()->tls.server.scheme, node->addr, is_option ? &option : NULL);
                                 ogs_assert(server);
 
 
-                                if (addr && ogs_app()->parameter.no_ipv4 == 0)
+                                if (addr && ogs_global_conf()->parameter.no_ipv4 == 0)
                                     ogs_sbi_server_set_advertise(
                                             server, AF_INET, addr);
                             /*
@@ -494,10 +494,10 @@ int data_collection_parse_config(const data_collection_configuration_t* const co
                             }
                             if(!matches) {
                                 server = ogs_sbi_server_add(
-                                        node->addr, is_option ? &option : NULL);
+                                        NULL, ogs_sbi_self()->tls.server.scheme, node->addr, is_option ? &option : NULL);
                                 ogs_assert(server);
 
-                                if (addr && ogs_app()->parameter.no_ipv6 == 0)
+                                if (addr && ogs_global_conf()->parameter.no_ipv6 == 0)
                                     ogs_sbi_server_set_advertise(
                                             server, AF_INET6, addr);
                             /*

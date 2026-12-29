@@ -61,6 +61,8 @@ int _data_collection_set_nf_services(void)
                     services[i].flag & ~data_collection_self()->config.data_collection_configuration->disable_features;
         if (enabled_services == 0) {
             ogs_info("Data Collection Service [%s] disabled by controlling app", services[i].name);
+        } else if (!OpenAPI_service_name_FromString((char*)services[i].name)) {
+            ogs_info("Data Collection Service [%s] is unknown to Open5GS, not registering it with the NRF", services[i].name);
         } else {
             char *supported_features = NULL;
 
@@ -91,8 +93,8 @@ static ogs_sbi_nf_service_t *__data_collection_nf_service(const char *name, cons
     ogs_uuid_get(&uuid);
     ogs_uuid_format(id, &uuid);
 
-    nf_service = ogs_sbi_nf_service_add(ogs_sbi_self()->nf_instance, id, name,
-                                        ogs_app()->sbi.server.no_tls == false ? OpenAPI_uri_scheme_https : OpenAPI_uri_scheme_http);
+    nf_service = ogs_sbi_nf_service_add(ogs_sbi_self()->nf_instance, id, OpenAPI_service_name_FromString((char*)name),
+                                        ogs_sbi_self()->tls.server.scheme);
     ogs_assert(nf_service);
 
     for (j=0; server_ifcs[j].server_ifc != -1; j++) {
@@ -115,7 +117,7 @@ static ogs_sbi_nf_service_t *__data_collection_nf_service(const char *name, cons
 
     nf_service->supported_features = data_collection_strdup(supported_features);
 
-    ogs_debug("Data Collection Service [%s]", nf_service->name);
+    ogs_debug("Data Collection Service [%s]", name);
 
     return nf_service;
 }
